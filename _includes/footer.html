@@ -1,13 +1,14 @@
 {%- comment -%}
   Closes <main>, then the footer band, the mobile booking bar and the analytics consent banner.
-  Shared by every page. The bar is left off the contact pages, where the form is already on screen.
+  Shared by every page. The bar is left off the contact pages, where the contact buttons are already on screen.
+  Email and WhatsApp links are pre-filled (mail_book, wa_book from contact-urls.html, set in header.html).
   The banner is hidden until main.js finds that no choice has been stored.
 {%- endcomment -%}
 {%- if page.locale == 'it_IT' -%}
   {%- assign root = '/it/' -%}
   {%- assign t_services = 'Servizi' -%}
   {%- assign t_contact = 'Contatti' -%}
-  {%- assign t_cta = 'Prenota una call' -%}
+  {%- assign t_cta = 'Prenota una call gratuita' -%}
   {%- assign t_touch = 'Contatti diretti' -%}
   {%- assign privacy = '/it/informativa-privacy/' -%}
   {%- assign t_privacy = 'Informativa privacy' -%}
@@ -62,8 +63,8 @@
           </ul>
         </nav>
         <ul aria-label="{{ t_touch }}">
-          <li><a href="mailto:alex@intellixtutoring.com">Email</a></li>
-          <li><a href="https://wa.me/385953521299" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href="{{ mail_book }}">Email</a></li>
+          <li><a href="{{ wa_book }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
           <li><a href="https://www.instagram.com/intellixtutoring/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
         </ul>
       </div>
@@ -77,7 +78,7 @@
 {% if show_bar %}
 <div class="sticky-bar" id="ctaBar">
   <a href="{{ root }}contact/" class="btn btn-primary">{{ t_cta }}</a>
-  <a href="https://wa.me/385953521299" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a href="{{ wa_book }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">WhatsApp</a>
 </div>
 {% endif %}
 <div class="consent" id="consent" role="region" aria-label="{{ t_consent }}" hidden>

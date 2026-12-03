@@ -29,9 +29,12 @@
     markNo: 'Sbagliata. Risposta giusta:',
     markBlank: 'In bianco. Risposta giusta:',
     seeSolution: 'Vedi la soluzione',
-    cta: 'Se è sempre lo stesso argomento a costarti punti, in venti minuti di chiamata gratuita capiamo perché.',
-    ctaBtn: 'Prenota una call',
-    contact: '/it/contact/',
+    cta: 'Vuoi un piano per gli argomenti più deboli? Mandami il risultato e ne parliamo in una call gratuita di 20 minuti.',
+    ctaBtn: 'Manda il risultato su WhatsApp',
+    waIntro: 'Ciao Alex, ho appena fatto la simulazione Bocconi sul tuo sito. Il mio punteggio:',
+    waWeak: 'Argomenti più deboli: ',
+    waAsk: 'Vorrei la call gratuita di 20 minuti.',
+    waFrom: 'Inviato da intellixtutoring.com',
     retry: 'Rifai la simulazione',
     mailLabel: 'Vuoi che guardi i tuoi risultati? Lasciami la tua email e ti rispondo io.',
     mailHint: 'tu@esempio.it',
@@ -60,9 +63,12 @@
     markNo: 'Wrong. Right answer:',
     markBlank: 'Blank. Right answer:',
     seeSolution: 'See the solution',
-    cta: 'If the same topic keeps costing you marks, a free 20-minute call will show why.',
-    ctaBtn: 'Book a free 20-minute call',
-    contact: '/contact/',
+    cta: 'Want a plan for your weakest topics? Send me your result and we can talk it through on a free 20-minute call.',
+    ctaBtn: 'Send my result on WhatsApp',
+    waIntro: 'Hi Alex, I just took the Bocconi drill on your site. My score:',
+    waWeak: 'Weakest topics: ',
+    waAsk: "I'd like the free 20-minute call.",
+    waFrom: 'Sent from intellixtutoring.com',
     retry: 'Take it again',
     mailLabel: 'Want me to look at your results? Leave your email and I will reply.',
     mailHint: 'you@example.com',
@@ -89,7 +95,7 @@
     return node;
   };
   const track = (name, params) => {
-    if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ page_path: location.pathname }, params));
+    if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ page_path: location.pathname, page_language: document.documentElement.lang }, params));
   };
 
   // --- read the page -----------------------------------------------------
@@ -270,6 +276,14 @@
     const stat = (n, words) => '<span><b>' + n + '</b> ' + words[n === 1 ? 0 : 1] + '</span>';
     const band = bands && bands.children[score < 20 ? 0 : score <= 32 ? 1 : 2];
 
+    // WhatsApp message with the score and the two weakest topics, so the first reply can be specific
+    const weak = topics.filter((t) => t.right < t.total)
+      .sort((a, b) => a.right / a.total - b.right / b.total || b.total - a.total).slice(0, 2);
+    const waLines = [T.waIntro + ' ' + fmt(score) + ' ' + T.outOf + ' ' + items.length + '.'];
+    if (weak.length) waLines.push(T.waWeak + weak.map((t) => t.name + ' (' + t.right + '/' + t.total + ')').join(', ') + '.');
+    waLines.push(T.waAsk, '', T.waFrom + location.pathname);
+    const waLink = 'https://wa.me/385953521299?text=' + encodeURIComponent(waLines.join('\n'));
+
     summary = [
       T.score + ': ' + fmt(score) + ' ' + T.outOf + ' ' + items.length,
       correct + ' ' + T.correct[1] + ', ' + wrong + ' ' + T.wrong[1] + ', ' + blank + ' ' + T.blank[1],
@@ -292,7 +306,7 @@
       (review.length ? '<p class="drill-review">' + T.review + ' ' +
         review.map((n) => '<a href="#sol-' + n + '">' + n + '</a>').join(' ') + '</p>' : '') +
       '<p>' + T.cta + '</p>' +
-      '<div class="drill-actions"><a href="' + T.contact + '" class="btn btn-primary">' + T.ctaBtn + '</a>' +
+      '<div class="drill-actions"><a href="' + waLink + '" class="btn btn-primary" target="_blank" rel="noopener noreferrer">' + T.ctaBtn + '</a>' +
       '<button type="button" class="btn btn-secondary drill-retry">' + T.retry + '</button></div>' +
       (state.mailed
         ? '<p class="drill-mail drill-mail-done">' + T.mailDone + '</p>'

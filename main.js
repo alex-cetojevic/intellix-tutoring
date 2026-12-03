@@ -42,9 +42,12 @@
 // banner below). Everything is delegated, so no per-page markup is needed:
 //   contact_whatsapp / contact_email / contact_phone: click on a wa.me / mailto: / tel: link
 //   cta_click: click on a primary button (Book a call etc.), with its text and target
+// Every event also carries page_language (en or it), so English and Italian pages can be compared.
 (function () {
   function track(name, params) {
-    if (window.analytics && window.analytics.loaded) window.gtag('event', name, params || {});
+    if (window.analytics && window.analytics.loaded) {
+      window.gtag('event', name, Object.assign({ page_language: document.documentElement.lang }, params));
+    }
   }
   const page = () => location.pathname;
 
