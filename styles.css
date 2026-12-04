@@ -957,6 +957,7 @@ body.drill-running .site-footer { padding-bottom: 104px; }
 .bocconi-sessions-word { display: none; }
 .bocconi-sessions-closed { margin-left: 6px; font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .bocconi-sessions + p { margin-top: 14px; }
+.row.bocconi-row-sessions dd > p + p { margin-top: 14px; }
 
 @media (max-width: 760px) {
   /* Narrow phones: the label drops under the numeral instead of running past the edge */
