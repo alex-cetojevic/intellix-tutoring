@@ -159,7 +159,7 @@ if (/\/index(\.html)?$/.test(location.pathname)) location.replace(location.pathn
       <h1 id="hero-title">Matematica e Fisica IB online, con un tutor che ha preso <span class="pen pen--underline">43/45.{% include pen.html v="underline" %}</span></h1>
       <p class="lead dropcap">Ripetizioni individuali di Matematica e Fisica IB, preparazione SAT e Bocconi. Tuo figlio o tua figlia studia con un laureato in matematica che ha sostenuto gli stessi esami, e tu ricevi un quadro onesto dei progressi lungo tutto il percorso. Lezioni in italiano, inglese o croato.</p>
       <div class="actions">
-        <a href="/it/contact/" class="btn btn-primary">Prenota una call</a>
+        <a href="/it/contact/" class="btn btn-primary">Prenota una call gratuita</a>
         <a href="/it/services/" class="link-quiet">Vedi i servizi</a>
       </div>
       <p class="microcopy">Senza impegno. Se non sono la persona giusta, te lo dico.</p>
@@ -375,8 +375,8 @@ if (/\/index(\.html)?$/.test(location.pathname)) location.replace(location.pathn
       <h2 id="contact-title">Parliamo del tuo studente.</h2>
       <p class="sec-lead">Dimmi qualcosa sulla situazione e sugli obiettivi dello studente, e ti rispondo con i prossimi passi e gli orari disponibili per una chiamata conoscitiva gratuita. Ogni semestre seguo un numero ristretto di famiglie, quindi i posti sono limitati.</p>
       <dl class="direct">
-        <div><dt>Email</dt><dd><a href="mailto:alex@intellixtutoring.com">alex@intellixtutoring.com</a></dd></div>
-        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/385953521299" target="_blank" rel="noopener noreferrer">+385 95 352 1299</a></dd></div>
+        <div><dt>Email</dt><dd><a href="{{ mail_book }}">alex@intellixtutoring.com</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="{{ wa_book }}" target="_blank" rel="noopener noreferrer">+385 95 352 1299</a></dd></div>
       </dl>
     </div>
 
@@ -390,8 +390,8 @@ if (/\/index(\.html)?$/.test(location.pathname)) location.replace(location.pathn
         <li>Cosa non sta funzionando adesso</li>
       </ul>
       <div class="email-card-actions">
-        <a href="mailto:alex@intellixtutoring.com?subject=Chiamata%20conoscitiva%20gratuita&amp;body=Ciao%20Alex%2C%0D%0A%0D%0ANome%20e%20anno%20dello%20studente%3A%0D%0AMateria%20e%20livello%3A%0D%0AScuola%3A%0D%0AProssimo%20test%20o%20scadenza%3A%0D%0ACosa%20non%20sta%20funzionando%20adesso%3A%0D%0A%0D%0AGrazie%2C%0D%0A" class="btn btn-primary">Mandami una email</a>
-        <a href="https://wa.me/385953521299" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Scrivimi su WhatsApp</a>
+        <a href="{{ mail_book }}" class="btn btn-primary">Mandami una email</a>
+        <a href="{{ wa_book }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Scrivimi su WhatsApp</a>
       </div>
       <p class="form-note">Il pulsante non apre nulla? Scrivi a <strong>alex@intellixtutoring.com</strong> <button type="button" class="copy-email" data-copy="alex@intellixtutoring.com" data-done="Copiato">Copia</button></p>
       <p class="form-note">Rispondo entro 24 ore con gli orari disponibili per la call. Se lo studente ha meno di 18 anni, dovrebbe scrivermi un genitore o tutore, oppure metterlo in copia. <a href="/it/informativa-privacy/">Informativa privacy</a></p>
