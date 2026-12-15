@@ -1183,7 +1183,8 @@ html.consent-open .site-footer { padding-bottom: 140px; }
   /* Spacer: the page ends above the bar, so the bar never covers content */
   .site-footer--bar { padding-bottom: calc(32px + 76px + env(safe-area-inset-bottom)); }
   /* While the consent banner is open the bar steps aside and the banner stays compact, so together
-     they cover about an eighth of a phone screen, not a quarter. The bar comes back after a choice. */
+     they cover about an eighth of a phone screen, not a quarter. The bar comes back after a choice,
+     or after one screen of scrolling (main.js). */
   html.consent-open .sticky-bar { display: none; }
   .consent { gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
   .consent p { flex: 1 1 100%; font-size: 13px; line-height: 1.4; }
