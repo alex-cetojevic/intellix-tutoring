@@ -67,6 +67,9 @@
 // Analytics consent. The banner shows until the visitor accepts or declines, and "Cookie
 // settings" in the footer brings it back. Accept loads Google Analytics (head.html).
 // Decline, or a later change of mind, switches it off and removes its cookies.
+// On phones the banner covers the contact bar. A visitor who scrolls past one screen without choosing
+// gets the bar instead. That is not a choice: nothing is stored, analytics stays off, and the banner
+// is back on the next page.
 (function () {
   const banner = document.getElementById('consent');
   if (!banner || !window.analytics) return;
@@ -87,10 +90,20 @@
     }
   }
 
-  if (!stored()) show(true);
+  const phone = window.matchMedia('(max-width: 760px)');
+  function makeRoom() {
+    if (!phone.matches || window.scrollY < window.innerHeight || banner.contains(document.activeElement)) return;
+    window.removeEventListener('scroll', makeRoom);
+    show(false);
+  }
+  if (!stored()) {
+    show(true);
+    if (document.getElementById('ctaBar')) window.addEventListener('scroll', makeRoom, { passive: true });
+  }
   banner.addEventListener('click', (e) => {
     const choice = e.target.closest('[data-consent]');
     if (!choice) return;
+    window.removeEventListener('scroll', makeRoom);
     try { localStorage.setItem(KEY, choice.dataset.consent); } catch { /* storage blocked */ }
     show(false);
     if (choice.dataset.consent === 'yes') {
@@ -100,6 +113,7 @@
   });
   const reopen = document.getElementById('consentOpen');
   if (reopen) reopen.addEventListener('click', () => {
+    window.removeEventListener('scroll', makeRoom);
     show(true);
     banner.querySelector('button').focus();
   });
