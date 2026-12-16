@@ -753,6 +753,69 @@ body.drill-running .site-footer { padding-bottom: 104px; }
   .drill-actions .btn, .drill-mail-row .btn { width: 100%; }
 }
 
+/* ── IA MARK CALCULATOR ── reuses the drill label, score and bars; ia-calculator.js adds the total.
+   The checklist (.ia-sheet) prints alone on one page when the print button sets html.print-sheet. */
+.ia-calc { margin: 28px 0 36px; }
+.ia-calc [hidden], .ia-print[hidden] { display: none; }
+.ia-crit { min-width: 0; margin: 0 0 18px; padding: 20px 24px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); }
+.ia-crit legend { float: left; width: 100%; margin: 0 0 4px; padding: 0; font-family: var(--font-serif); font-size: 20px; line-height: 1.35; color: var(--ink); }
+.ia-crit legend + * { clear: both; }
+.ia-crit legend span { margin-left: 6px; font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.article-body .ia-ask { margin: 0 0 12px; font-size: 16px; color: var(--ink-soft); }
+.ia-opt { display: flex; gap: 12px; align-items: center; min-height: 44px; margin: 0 0 8px; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-field); font-size: 16px; line-height: 1.45; cursor: pointer; }
+.ia-opt:last-child { margin-bottom: 0; }
+.ia-opt:hover { background: var(--paper-tint); }
+.ia-opt input, .ia-level input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.ia-opt b { flex: none; width: 12px; font-family: var(--font-serif); font-size: 18px; color: var(--accent-deep); }
+.ia-opt:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--paper-tint); color: var(--ink); }
+.ia-level { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; }
+.article-body .ia-level p { flex: 1 1 100%; margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+.ia-level label { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid var(--field-border); border-radius: var(--radius-field); font-weight: 600; color: var(--ink); cursor: pointer; }
+.article-body .ia-group-name { margin: 16px 0 8px; font-weight: 600; color: var(--accent-deep); }
+.ia-calc.is-live .ia-group-name { display: none; }
+.article-body .ia-hl-note { margin: 0 0 12px; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+.ia-result { padding: 24px 26px; background: var(--surface); border: 1px solid var(--ink); border-radius: var(--radius-card); }
+.article-body .ia-next ul { list-style: none; margin: 0 0 20px; padding: 0; }
+.article-body .ia-next li { display: flex; gap: 12px; align-items: baseline; margin: 0; padding: 10px 0; border-top: 1px solid var(--border); font-size: 16px; }
+.ia-next li a { flex: none; width: 18px; font-family: var(--font-serif); font-size: 18px; }
+.article-body .ia-note { margin: 0 0 18px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.ia-details { margin: 0 0 28px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+.ia-details summary { min-height: 44px; padding: 12px 24px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.ia-sheet { padding: 8px 24px 22px; }
+.article-body .ia-sheet p { margin: 0; }
+.article-body .ia-sheet .ia-sheet-title { font-family: var(--font-serif); font-size: 26px; line-height: 1.25; color: var(--ink); }
+.article-body .ia-sheet .ia-sheet-sub { margin: 4px 0 14px; font-size: 14px; color: var(--muted); }
+.article-body .ia-sheet-fill { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+.ia-sheet-fill span { flex: 1; padding-bottom: 4px; border-bottom: 1px solid var(--field-border); }
+.ia-sheet-fill span:first-child { flex: 3; }
+.ia-sheet-row { padding: 14px 0 0; }
+.article-body .ia-sheet-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-weight: 600; font-size: 16px; color: var(--ink); }
+.ia-sheet-head b { font-family: var(--font-serif); font-size: 19px; color: var(--accent-deep); }
+.ia-sheet-head span { margin-left: auto; font-size: 14px; white-space: nowrap; }
+.ia-sheet-head i { display: inline-block; width: 34px; margin: 0 2px; border-bottom: 1px solid var(--ink); }
+.article-body .ia-sheet ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.article-body .ia-sheet li { position: relative; margin: 0 0 6px; padding-left: 26px; font-size: 15px; line-height: 1.45; }
+.ia-sheet li::before { content: ""; position: absolute; left: 0; top: 3px; width: 13px; height: 13px; border: 1px solid var(--ink); border-radius: 2px; }
+.article-body .ia-sheet .ia-sheet-foot { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 760px) {
+  .ia-crit { padding: 18px 16px; }
+  .ia-result, .ia-sheet { padding-left: 18px; padding-right: 18px; }
+  .ia-details summary { padding-left: 18px; padding-right: 18px; }
+}
+@media print {
+  .print-sheet body { background: #fff; }
+  .print-sheet body > *:not(main), .print-sheet main > *:not(.article-section), .print-sheet .article-body > *:not(.ia-details), .print-sheet .ia-details summary { display: none !important; }
+  .print-sheet main, .print-sheet .article-section, .print-sheet .container, .print-sheet .article-wrap, .print-sheet .ia-details, .print-sheet .ia-sheet { max-width: none; margin: 0; padding: 0; border: 0; background: #fff; }
+  .print-sheet .ia-sheet-row { padding-top: 12px; break-inside: avoid; }
+  .print-sheet .ia-sheet .ia-sheet-title { font-size: 22px; }
+  .print-sheet .ia-sheet .ia-sheet-sub { margin-bottom: 10px; font-size: 12px; }
+  .print-sheet .ia-sheet .ia-sheet-head { font-size: 15px; }
+  .print-sheet .ia-sheet ul { margin-top: 4px; }
+  .print-sheet .ia-sheet li { margin-bottom: 4px; padding-left: 23px; font-size: 14px; line-height: 1.4; }
+  .print-sheet .ia-sheet li::before { top: 2px; width: 12px; height: 12px; }
+  .print-sheet .ia-sheet .ia-sheet-foot { margin-top: 10px; padding-top: 8px; font-size: 11px; }
+}
+
 /* ── SERVICES, ABOUT, AUTHOR PROFILE ── page-specific pieces
    (services, about, author/alex-cetojevic and their /it/ mirrors) */
 
