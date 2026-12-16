@@ -1,6 +1,8 @@
 {%- comment -%}
   Site header and full-screen mobile menu, shared by every page. Opens <main>; footer.html closes it.
   Language comes from page.locale. The EN | IT switch reuses the page's hreflang pair.
+  The short booking button (header-cta) is for phones, and only while the consent banner hides the
+  booking bar at the bottom (styles.css). Contact pages have no bar, so they do not get it either.
 {%- endcomment -%}
 {%- include contact-urls.html -%}
 {%- if page.locale == 'it_IT' -%}
@@ -9,6 +11,7 @@
   {%- assign t_about = 'Chi sono' -%}
   {%- assign t_contact = 'Contatti' -%}
   {%- assign t_cta = 'Prenota una call gratuita' -%}
+  {%- assign t_cta_short = 'Prenota' -%}
   {%- assign t_main = 'Principale' -%}
   {%- assign t_open = 'Apri menu' -%}
   {%- assign t_close = 'Chiudi menu' -%}
@@ -20,6 +23,7 @@
   {%- assign t_about = 'About' -%}
   {%- assign t_contact = 'Contact' -%}
   {%- assign t_cta = 'Book a free 20-minute call' -%}
+  {%- assign t_cta_short = 'Book a call' -%}
   {%- assign t_main = 'Main' -%}
   {%- assign t_open = 'Open menu' -%}
   {%- assign t_close = 'Close menu' -%}
@@ -94,6 +98,9 @@
       </div>
       <a href="{{ root }}contact/" class="btn btn-primary btn-sm">{{ t_cta }}</a>
     </nav>
+    {%- unless page.url == '/contact/' or page.url == '/it/contact/' %}
+    <a href="{{ root }}contact/" class="btn btn-primary header-cta"{% if page.locale == 'it_IT' %} aria-label="{{ t_cta }}"{% endif %}>{{ t_cta_short }}</a>
+    {%- endunless %}
     <button type="button" class="menu-toggle" id="hamburger" aria-label="{{ t_open }}" aria-controls="mobileMenu" aria-expanded="false">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
     </button>

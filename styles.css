@@ -157,6 +157,7 @@ img { max-width: 100%; height: auto; display: block; }
 .lang-switch a[aria-current] { color: var(--ink); }
 .lang-switch-rule { width: 1px; height: 14px; background: #D6CFC1; }
 .menu-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; padding: 0; background: transparent; border: 1px solid var(--border); border-radius: var(--radius-field); color: var(--ink); cursor: pointer; }
+.header-cta { display: none; }
 .menu-toggle svg, .menu-close svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 @media (max-width: 1080px) {
   .site-nav { gap: 22px; }
@@ -168,11 +169,23 @@ img { max-width: 100%; height: auto; display: block; }
 }
 @media (max-width: 760px) {
   .site-nav { display: none; }
-  .menu-toggle { display: inline-flex; }
+  .menu-toggle { display: inline-flex; flex: none; }
+  /* Stands in for the booking bar while the consent banner hides it, so a phone always has one
+     fixed booking button, never two. Off during a timed drill. */
+  .site-header-inner { gap: 10px; }
+  html.consent-open .header-cta { display: inline-flex; min-height: 44px; margin-left: auto; padding: 0 12px; font-size: 14px; white-space: nowrap; }
+  body.drill-running .site-header .header-cta { display: none; }
   .lockup { gap: 10px; min-height: 44px; }
   .lockup-name { font-size: 22px; }
   .lockup-rule { height: 20px; }
   .lockup-sub { font-size: 10px; letter-spacing: 0.22em; }
+}
+/* Narrow phones: a tighter button, and on the smallest the logo is the name alone while it shows */
+@media (max-width: 374px) {
+  html.consent-open .header-cta { padding: 0 9px; }
+}
+@media (max-width: 355px) {
+  html.consent-open .site-header :is(.lockup-rule, .lockup-sub) { display: none; }
 }
 
 /* ── MOBILE MENU ── full-screen panel */
