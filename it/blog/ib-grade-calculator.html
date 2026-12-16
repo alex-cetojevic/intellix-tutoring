@@ -257,10 +257,12 @@ hreflang_it: 'https://intellixtutoring.com/it/blog/ib-grade-calculator/'
       <h2 id="calculator" class="drill-anchor">Calcola il tuo voto</h2>
       <p>Scegli il corso e scrivi i tuoi punti. Se un punteggio non ce l&rsquo;hai ancora, lascia vuota la casella: vedrai quanto ti serve nelle prove che mancano.</p>
       <noscript><p>Il calcolatore funziona solo con JavaScript attivo. Puoi anche fare il conto a mano, con il metodo e le tabelle qui sotto.</p></noscript>
-      <form class="ia-calc" id="gradeCalc" data-t-error="{name}: il punteggio va da 0 a {max}." data-t-grade="Il tuo voto stimato" data-t-so-far="I tuoi punti finora" data-t-or="{low} o {high}" data-t-to="da {low} a {high}" data-t-total="{total} su 100" data-t-open="su {done}" data-t-have="ci sei già" data-t-more="ne mancano {n}" data-t-need="serve il {n}%" data-t-never="non è più possibile" data-t-need-full="Quanto manca per ogni voto" data-t-need-open="Quanto ti serve nelle prove che mancano" hidden>
+      <form class="ia-calc" id="gradeCalc" data-t-error="{name}: il punteggio va da 0 a {max}." data-t-grade="Il tuo voto stimato" data-t-empty="Scrivi i tuoi punti per vederlo." data-t-so-far="I tuoi punti finora" data-t-or="{low} o {high}" data-t-to="da {low} a {high}" data-t-total="{total} su 100" data-t-open="su {done}" data-t-have="ci sei già" data-t-more="ne mancano {n}" data-t-need="serve il {n}%" data-t-never="non è più possibile" data-t-need-full="Quanto manca per ogni voto" data-t-need-open="Quanto ti serve nelle prove che mancano" hidden>
+        <div class="calc-main">
+        <div>
         <fieldset class="ia-crit">
           <legend>Il tuo corso</legend>
-          <div class="ia-level">
+          <div class="ia-level ia-level--courses">
             <label><input type="radio" name="gc-course" value="aa-hl" data-parts="110:30,110:30,55:20,20:20" checked /><span>Matematica AA HL</span></label>
             <label><input type="radio" name="gc-course" value="aa-sl" data-parts="80:40,80:40,-,20:20" /><span>Matematica AA SL</span></label>
             <label><input type="radio" name="gc-course" value="ai-hl" data-parts="110:30,110:30,55:20,20:20" /><span>Matematica AI HL</span></label>
@@ -280,16 +282,22 @@ hreflang_it: 'https://intellixtutoring.com/it/blog/ib-grade-calculator/'
           <p class="gc-error" role="alert" hidden></p>
           <p class="ia-hl-note gc-physics" hidden>Fisica: per il Paper 1 somma i punti di 1A e 1B.</p>
         </fieldset>
-        <div class="ia-result" hidden>
-          <p class="drill-label gc-label"></p>
-          <p class="drill-score" role="status"><span class="gc-big"></span> <small class="gc-small"></small></p>
+        </div>
+        <div class="calc-out">
+          <p class="calc-label gc-label"></p>
+          <p class="calc-big gc-big" role="status"></p>
+          <p class="gc-small"></p>
+          <div class="gc-strip" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div>
+        </div>
+        </div>
+        <div class="calc-more" hidden>
           <div class="gc-exams" hidden>
-            <p class="drill-label">Gli stessi punti negli esami recenti</p>
+            <p class="calc-h">Gli stessi punti negli esami recenti</p>
             <ul></ul>
             <p class="ia-note gc-near" hidden>In almeno un esame il tuo totale è a 2 punti o meno da una soglia. Bastano pochi punti per cambiare voto.</p>
           </div>
           <div class="gc-need">
-            <p class="drill-label gc-need-label"></p>
+            <p class="calc-h gc-need-label"></p>
             <table class="table table--no-foot"><thead><tr><th scope="col">Voto</th><th scope="col">Soglia recente più bassa</th><th scope="col">Soglia recente più alta</th></tr></thead><tbody></tbody></table>
           </div>
           <p class="ia-note">È solo una stima. L&rsquo;IB fissa soglie nuove dopo ogni esame, e il punteggio dell&rsquo;IA può cambiare quando l&rsquo;IB ricontrolla il campione della tua scuola. Quello che scrivi non viene salvato né inviato.</p>
