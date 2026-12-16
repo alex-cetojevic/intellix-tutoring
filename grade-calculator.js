@@ -29,6 +29,9 @@
   }
   const gradeFor = (points, min) => [7, 6, 5, 4, 3, 2].find((g) => points >= min[g]) || 1;
 
+  // light up the estimated grades on the 1 to 7 strip
+  const strip = (low, high) => form.querySelectorAll('.gc-strip i').forEach((cell, i) => cell.classList.toggle('is-on', i + 1 >= low && i + 1 <= high));
+
   function render() {
     const course = $('input[name="gc-course"]:checked');
     // "110:30,110:30,55:20,20:20" = max marks : weight, for Paper 1, Paper 2, Paper 3, IA ("-" = no such paper)
@@ -63,8 +66,14 @@
     const errorBox = $('.gc-error');
     errorBox.textContent = error;
     errorBox.hidden = !error;
-    $('.ia-result').hidden = !filled;
-    if (!filled) return;
+    $('.calc-more').hidden = !filled;
+    if (!filled) {
+      $('.gc-label').textContent = t.tGrade;
+      $('.gc-big').textContent = '?';
+      $('.gc-small').textContent = t.tEmpty;
+      strip(0, 0);
+      return;
+    }
 
     const full = open === 0;
     const total = Math.round(points);
@@ -75,6 +84,8 @@
     $('.gc-label').textContent = full ? t.tGrade : t.tSoFar;
     $('.gc-big').textContent = !full ? total : low === high ? low : fill(high - low === 1 ? t.tOr : t.tTo, { low, high });
     $('.gc-small').textContent = full ? fill(t.tTotal, { total }) : fill(t.tOpen, { done: 100 - open });
+
+    strip(full ? low : 0, full ? high : 0);
 
     // the same marks in each recent exam: only makes sense with every mark in
     $('.gc-exams').hidden = !full;

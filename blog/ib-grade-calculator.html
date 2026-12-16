@@ -257,10 +257,12 @@ hreflang_it: 'https://intellixtutoring.com/it/blog/ib-grade-calculator/'
       <h2 id="calculator" class="drill-anchor">Calculate your grade</h2>
       <p>Choose your course and type your marks. If you don&rsquo;t have a mark yet, leave the box empty: the calculator then shows what you need on the parts you have left.</p>
       <noscript><p>The calculator needs JavaScript. You can also do it by hand with the method and the tables below.</p></noscript>
-      <form class="ia-calc" id="gradeCalc" data-t-error="{name} goes from 0 to {max}." data-t-grade="Your estimated grade" data-t-so-far="Your points so far" data-t-or="{low} or {high}" data-t-to="{low} to {high}" data-t-total="{total} out of 100" data-t-open="out of {done}" data-t-have="you have it" data-t-more="{n} to go" data-t-need="you need {n}%" data-t-never="not possible any more" data-t-need-full="How far you are from each grade" data-t-need-open="What you need on the parts you have left" hidden>
+      <form class="ia-calc" id="gradeCalc" data-t-error="{name} goes from 0 to {max}." data-t-grade="Your estimated grade" data-t-empty="Type your marks to see it." data-t-so-far="Your points so far" data-t-or="{low} or {high}" data-t-to="{low} to {high}" data-t-total="{total} out of 100" data-t-open="out of {done}" data-t-have="you have it" data-t-more="{n} to go" data-t-need="you need {n}%" data-t-never="not possible any more" data-t-need-full="How far you are from each grade" data-t-need-open="What you need on the parts you have left" hidden>
+        <div class="calc-main">
+        <div>
         <fieldset class="ia-crit">
           <legend>Your course</legend>
-          <div class="ia-level">
+          <div class="ia-level ia-level--courses">
             <label><input type="radio" name="gc-course" value="aa-hl" data-parts="110:30,110:30,55:20,20:20" checked /><span>Maths AA HL</span></label>
             <label><input type="radio" name="gc-course" value="aa-sl" data-parts="80:40,80:40,-,20:20" /><span>Maths AA SL</span></label>
             <label><input type="radio" name="gc-course" value="ai-hl" data-parts="110:30,110:30,55:20,20:20" /><span>Maths AI HL</span></label>
@@ -280,16 +282,22 @@ hreflang_it: 'https://intellixtutoring.com/it/blog/ib-grade-calculator/'
           <p class="gc-error" role="alert" hidden></p>
           <p class="ia-hl-note gc-physics" hidden>Physics: for Paper 1, add your marks for 1A and 1B.</p>
         </fieldset>
-        <div class="ia-result" hidden>
-          <p class="drill-label gc-label"></p>
-          <p class="drill-score" role="status"><span class="gc-big"></span> <small class="gc-small"></small></p>
+        </div>
+        <div class="calc-out">
+          <p class="calc-label gc-label"></p>
+          <p class="calc-big gc-big" role="status"></p>
+          <p class="gc-small"></p>
+          <div class="gc-strip" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div>
+        </div>
+        </div>
+        <div class="calc-more" hidden>
           <div class="gc-exams" hidden>
-            <p class="drill-label">The same marks in each recent exam</p>
+            <p class="calc-h">The same marks in each recent exam</p>
             <ul></ul>
             <p class="ia-note gc-near" hidden>Your total is within 2 points of a boundary in at least one exam. A few marks could change the grade.</p>
           </div>
           <div class="gc-need">
-            <p class="drill-label gc-need-label"></p>
+            <p class="calc-h gc-need-label"></p>
             <table class="table table--no-foot"><thead><tr><th scope="col">Grade</th><th scope="col">Lowest recent boundary</th><th scope="col">Highest recent boundary</th></tr></thead><tbody></tbody></table>
           </div>
           <p class="ia-note">This is only an estimate. The IB sets new boundaries after every exam, and your IA mark can change when the IB checks your school&rsquo;s sample. Nothing you type is saved or sent.</p>
