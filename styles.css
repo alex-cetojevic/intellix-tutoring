@@ -816,6 +816,28 @@ body.drill-running .site-footer { padding-bottom: 104px; }
   .print-sheet .ia-sheet .ia-sheet-foot { margin-top: 10px; padding-top: 8px; font-size: 11px; }
 }
 
+/* ── IB GRADE CALCULATOR ── reuses the IA calculator boxes; grade-calculator.js fills the result. */
+.gc-marks { clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 18px; }
+.gc-field[hidden], .gc-error[hidden] { display: none; }
+.gc-field label { display: block; margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.gc-entry { display: flex; gap: 10px; align-items: center; }
+.gc-entry .input { flex: 1 1 auto; min-width: 0; max-width: 110px; }
+.gc-entry .input[aria-invalid] { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+.gc-max { flex: none; font-size: 16px; color: var(--muted); white-space: nowrap; }
+.article-body .gc-error { margin: 12px 0 0; font-size: 15px; color: var(--error); }
+.article-body .gc-exams ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 24px; margin: 0 0 14px; padding: 0; }
+.article-body .gc-exams li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin: 0; padding: 8px 0; border-top: 1px solid var(--border); font-size: 16px; }
+.gc-exams b { font-family: var(--font-serif); font-size: 20px; color: var(--ink); }
+.gc-need .table { margin: 0 0 18px; }
+.gc-need .table th[scope="row"] { font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--ink); }
+.article-body .gc-physics { margin: 14px 0 0; }
+.gc-bound { display: inline-block; min-width: 32px; font-weight: 600; color: var(--ink); }
+.ia-details .table { border-width: 1px 0 0; }
+.ia-details + .ia-details { margin-top: -18px; }
+@media (max-width: 760px) {
+  .gc-bound { display: block; }
+}
+
 /* ── SERVICES, ABOUT, AUTHOR PROFILE ── page-specific pieces
    (services, about, author/alex-cetojevic and their /it/ mirrors) */
 
