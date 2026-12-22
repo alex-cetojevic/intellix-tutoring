@@ -6,6 +6,7 @@ og_type: 'website'
 locale: 'en_GB'
 hreflang_en: 'https://intellixtutoring.com/contact/'
 hreflang_it: 'https://intellixtutoring.com/it/contact/'
+letter: true
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -166,45 +167,16 @@ hreflang_it: 'https://intellixtutoring.com/it/contact/'
 {% include header.html %}
 
 <section class="page-hero" aria-labelledby="page-title">
-  <div class="container">
-    <p class="eyebrow">Get in touch</p>
-    <h1 id="page-title">Book a free intro call.</h1>
-    <p class="lead dropcap">A free 20-minute call to understand where your student is, what's not working, and whether I'm the right fit. No commitment, no pressure.</p>
-    <div class="actions">
-      <a href="{{ mail_book }}" class="btn btn-primary">Send me an email</a>
-      <a href="{{ wa_book }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
-    </div>
-    <p class="microcopy">Both open a short message ready to send. I reply within 24 hours with times for the call.</p>
-  </div>
-</section>
-
-<section id="contact" class="section section--tint" aria-labelledby="contact-title">
-  <div class="container contact">
-    <div class="contact-info">
-      <h2 id="contact-title">Reach out directly.</h2>
-      <p class="sec-lead">Prefer a direct message? I reply within 24 hours. Use whichever channel is most convenient.</p>
+  <div class="container write">
+    <div>
+      <h1 id="page-title">Book a free intro call.</h1>
+      <p class="lead">A free 20-minute call to understand where your student is, what's not working, and whether I'm the right fit. No commitment, no pressure.</p>
       <dl class="direct">
         <div><dt>Email</dt><dd><a href="{{ mail_book }}">alex@intellixtutoring.com</a></dd></div>
         <div><dt>WhatsApp</dt><dd><a href="{{ wa_book }}" target="_blank" rel="noopener noreferrer">+385 95 352 1299</a></dd></div>
       </dl>
     </div>
-
-    <div class="form-card email-card">
-      <h3 class="email-card-title">Write me an email</h3>
-      <p class="email-card-lead">Tell me a little about the student. These help me reply with the right plan:</p>
-      <ul class="email-card-list">
-        <li>Subject and level, for example IB Maths AA HL</li>
-        <li>School and year</li>
-        <li>The next test or deadline</li>
-        <li>What isn't working right now</li>
-      </ul>
-      <div class="email-card-actions">
-        <a href="{{ mail_book }}" class="btn btn-primary">Send me an email</a>
-        <a href="{{ wa_book }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
-      </div>
-      <p class="form-note">Button not opening anything? Write to <strong>alex@intellixtutoring.com</strong> <button type="button" class="copy-email" data-copy="alex@intellixtutoring.com" data-done="Copied">Copy</button></p>
-      <p class="form-note">I reply within 24 hours with suggested times for the call. If the student is under 18, a parent or guardian should write or be copied in. <a href="/privacy/">Privacy notice</a></p>
-    </div>
+    {% include letter.html %}
   </div>
 </section>
 
