@@ -158,7 +158,7 @@ if (/\/index(\.html)?$/.test(location.pathname)) location.replace(location.pathn
 <section class="opening" aria-labelledby="hero-title">
   <div class="opening-text">
     <h1 id="hero-title">IB Maths &amp; Physics online, taught by someone who scored 43/45.</h1>
-    <p class="lead">One-to-one tutoring in IB Maths and Physics, SAT Math and Bocconi test preparation. Your child works with a maths graduate who sat the same exams, and you get an honest view of their progress the whole way through. Lessons in English, Italian or Croatian.</p>
+    <p class="lead">Private lessons in IB Maths and Physics, SAT Math and the Bocconi test, with a maths graduate who sat the same exams.</p>
     <div class="actions">
       <a href="#letter" class="btn btn-primary">Book a free 20-minute call</a>
       <a href="{{ wa_book }}" class="link-quiet" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>
@@ -193,26 +193,38 @@ if (/\/index(\.html)?$/.test(location.pathname)) location.replace(location.pathn
   </div>
 </section>
 
+<section id="services-teaser" class="svc" aria-labelledby="services-title">
+  <div class="container">
+    <div class="method-head">
+      <h2 id="services-title">Start with the result you want.</h2>
+      <p class="sec-lead">Each programme is built backwards from one goal, for one student at a time.</p>
+    </div>
+    <ul class="svc-list">
+      <li><a href="/services/#final-year"><span class="svc-name">The Final Year</span><span class="svc-result">The grade the university offer asks for.</span></a></li>
+      <li><a href="/services/#first-year"><span class="svc-name">The First Year</span><span class="svc-result">The right course, the right level, and grades that hold.</span></a></li>
+      <li><a href="/sat-math-tutor/"><span class="svc-name">SAT Math 700+</span><span class="svc-result">A Math score that makes the application stronger.</span></a></li>
+      <li><a href="/bocconi-test-prep/"><span class="svc-name">Bocconi Admission</span><span class="svc-result">The score that puts Bocconi within reach.</span></a></li>
+    </ul>
+    <a href="/services/" class="btn btn-secondary">See the programmes</a>
+  </div>
+</section>
+
 <section class="assure" aria-labelledby="expect-title">
   <div class="container assure-grid">
     <div>
-      <h2 id="expect-title">What to expect, before you commit to anything.</h2>
+      <h2 id="expect-title">You’ll always know how it’s going.</h2>
       <div class="assure-notes">
         <div>
-          <h3>A free 20-minute call first</h3>
-          <p>We talk through where your child is now, what they’re aiming for, and whether I’m the right fit. No commitment and no pressure. And if I’m not what they need, I’ll tell you.</p>
+          <h3>First, a free 20-minute call</h3>
+          <p>Where your child is now, the result you want, and whether I’m the right person to help.</p>
+        </div>
+        <div>
+          <h3>Practice after every lesson</h3>
+          <p>A worksheet made for your child, marked before we meet again.</p>
         </div>
         <div>
           <h3>A written report every 4 weeks</h3>
-          <p>What’s improving, what still needs work, and the plan. We also talk after the first 2 weeks and at the end of every programme, and you can message me in between.</p>
-        </div>
-        <div>
-          <h3>English, Italian or Croatian</h3>
-          <p>I’m fluent in all three. If your child grasps a concept more easily in their first language, we can run the whole lesson that way, whichever helps them learn best.</p>
-        </div>
-        <div>
-          <h3>Online, with notes after every session</h3>
-          <p>Lessons run on Google Meet with a shared whiteboard, so problems are worked through live. Session notes are shared afterwards, so nothing gets lost.</p>
+          <p>What’s improving, what still needs work, and the plan.</p>
         </div>
       </div>
     </div>
@@ -233,139 +245,23 @@ if (/\/index(\.html)?$/.test(location.pathname)) location.replace(location.pathn
   </div>
 </section>
 
-<section class="method" aria-labelledby="cycle-title">
-  <div class="container">
-    <div class="method-head">
-      <h2 id="cycle-title">The lesson is just the beginning.</h2>
-      <p class="sec-lead">Most tutors show up, explain something, and leave. At Intellix, each session is one part of a continuous cycle, so students keep improving between lessons, not just during them.</p>
-    </div>
-    <div class="method-grid">
-      <figure class="doc-figure">
-        <div class="doc doc--work">
-          <p class="doc-head"><span>Worksheet &middot; Differentiation</span><span>Question 3</span></p>
-          <p class="doc-q">Differentiate <span class="math"><i>f</i>(<i>x</i>) = sin(2<i>x</i>)</span>.</p>
-          <p class="worksheet-math"><i>f</i>&thinsp;&prime;(<i>x</i>) = <span class="pen pen--circle-wide">cos(2<i>x</i>){% include pen.html v="circle-wide" %}</span></p>
-          <p class="marking-note">chain rule missing</p>
-          <p class="doc-fix">Differentiate the inside too: the 2 in sin(2<i>x</i>) comes out in front.</p>
-          <p class="worksheet-math"><i>f</i>&thinsp;&prime;(<i>x</i>) = <strong>2</strong> cos(2<i>x</i>)</p>
-        </div>
-        <figcaption>Slips are corrected before the next lesson, and recurring ones go on the student’s list of personal traps.</figcaption>
-      </figure>
-      <ol class="method-steps">
-        <li>
-          <h3>The lesson</h3>
-          <p>We work through the topic together, building understanding from first principles, not shortcuts. Every session ends with clarity on what to practise next.</p>
-        </li>
-        <li>
-          <h3>The worksheet</h3>
-          <p>I prepare a custom set of practice problems, targeted at exactly what was covered. The student works through them independently, applying what they’ve just learned.</p>
-        </li>
-        <li>
-          <h3>The feedback</h3>
-          <p>I review every answer. Misconceptions get corrected before the next session, gaps get flagged early, and nothing slips through unnoticed. Progress compounds.</p>
-        </li>
-      </ol>
+<section id="about-preview" class="about" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <h2 id="about-title">Tutored by someone who’s been there.</h2>
+    <div>
+      <p class="about-lead">I’m a maths graduate and former IB student. I scored 43/45, with a 7 in Maths AA HL and a 7 in Physics HL, so I know exactly what your child is facing. I teach in English, Italian or Croatian.</p>
+      <a href="/about/" class="btn btn-secondary">Read more about Alex</a>
     </div>
   </div>
 </section>
 
 {% include guide.html %}
 
-<section id="about-preview" class="about" aria-labelledby="about-title">
-  <div class="container about-grid">
-    <h2 id="about-title">Tutored by someone who’s been there.</h2>
-    <div>
-      <p class="about-lead">I’m a maths graduate and former IB student who graduated with a 43/45, including a 7 in Mathematics AA HL, a 7 in Physics HL, and an A in my Mathematics Extended Essay. That experience isn’t just a credential. It means I understand exactly what IB students face, and I know how to help them navigate it strategically and confidently.</p>
-      <ul class="about-list">
-        <li>BSc in Mathematics with a very high GPA (29.3/30) from the University of Trieste.</li>
-        <li>1000+ hours tutoring IB, SAT, and university-level maths and physics across <a href="/ib-tutor/">international schools in Europe</a>.</li>
-        <li>Former youth national team beach volleyball athlete, bringing discipline and a growth mindset to every session.</li>
-        <li>Teaching style: calm, structured, clarity-driven. Students understand concepts deeply, not just memorise methods.</li>
-      </ul>
-      <a href="/about/" class="btn btn-secondary">Read more about Alex</a>
-    </div>
-  </div>
-</section>
-
-<section id="services-teaser" class="svc" aria-labelledby="services-title">
-  <div class="container">
-    <div class="method-head">
-      <h2 id="services-title">Start with the result you want.</h2>
-      <p class="sec-lead">Each programme is built backwards from one goal, for one student at a time.</p>
-    </div>
-    <div class="svc-list">
-      <article>
-        <h3>The Final Year</h3>
-        <div>
-          <p class="svc-result">The grade the university offer asks for.</p>
-          <p>Two private lessons a week from September to April, with IA coaching included. Booked one semester at a time.</p>
-          <div class="svc-links">
-          <a href="/ib-maths-tutor/" class="link-arrow">IB Maths in detail</a> <a href="/ib-physics-tutor/" class="link-arrow">IB Physics in detail</a>
-          </div>
-        </div>
-      </article>
-      <article>
-        <h3>The First Year</h3>
-        <div>
-          <p class="svc-result">The right course, the right level, and grades that hold.</p>
-          <p>Two private lessons a week from September to April, with IA coaching included. Booked one semester at a time.</p>
-          <div class="svc-links">
-          <a href="/ib-maths-tutor/" class="link-arrow">IB Maths in detail</a> <a href="/ib-physics-tutor/" class="link-arrow">IB Physics in detail</a>
-          </div>
-        </div>
-      </article>
-      <article>
-        <h3>SAT Math 700+</h3>
-        <div>
-          <p class="svc-result">A Math score that makes the application stronger.</p>
-          <p>8 weeks and 16 private lessons, with 3 official practice tests reviewed together.</p>
-          <div class="svc-links">
-          <a href="/sat-math-tutor/" class="link-arrow">SAT Math in detail</a>
-          </div>
-        </div>
-      </article>
-      <article>
-        <h3>Bocconi Admission</h3>
-        <div>
-          <p class="svc-result">The score that puts Bocconi within reach.</p>
-          <p>10 weeks and 20 private lessons, with 2 timed practice tests reviewed together.</p>
-          <div class="svc-links">
-          <a href="/bocconi-test-prep/" class="link-arrow">Bocconi test in detail</a>
-          </div>
-        </div>
-      </article>
-    </div>
-    <a href="/services/" class="btn btn-secondary">See the programmes</a>
-  </div>
-</section>
-
-<section class="terms" aria-labelledby="how-title">
-  <div class="container about-grid">
-    <div>
-      <h2 id="how-title">How it works, in plain terms.</h2>
-      <p class="sec-lead">The things parents usually have to ask about, answered here, so you don’t have to.</p>
-    </div>
-    <dl class="rows">
-      <div class="row"><dt>Lesson length</dt><dd>60 minutes, one to one, on Google Meet with a shared whiteboard.</dd></div>
-      <div class="row"><dt>Rhythm</dt><dd>Two lessons a week: enough to keep momentum, with time to practise in between. Up to four a week before a mock.</dd></div>
-      <div class="row"><dt>Rescheduling</dt><dd>Free with at least 24 hours’ notice. Later than that, the lesson counts as used. If I cancel a lesson, it is always made up.</dd></div>
-      <div class="row"><dt>Between lessons</dt><dd>Every programme includes short questions over WhatsApp, answered within one working day, so students don’t stay stuck.</dd></div>
-      <div class="row"><dt>If progress stalls</dt><dd>I change the approach, and I tell you. I’d rather have an honest conversation than keep doing something that isn’t working.</dd></div>
-      <div class="row"><dt>Fees</dt><dd>One fixed fee for each programme, never by the hour. Every service begins with a paid 2-week start, which counts towards the fee. I share the fees on the free 20-minute call.</dd></div>
-    </dl>
-  </div>
-</section>
-
 <section id="contact" class="talk" aria-labelledby="contact-title">
   <div class="container write">
     <div>
-      <h2 id="contact-title">Let’s talk about your student.</h2>
-      <p class="sec-lead">Share a bit about the student’s situation and goals, and I’ll respond with suggested next steps and available times for a free 20-minute call. I work with a small number of families each semester, so places are limited.</p>
-      <ol class="next" aria-label="What happens next">
-        <li>I’ll reply within 24 hours with available times for a free 20-minute intro call.</li>
-        <li>We discuss the student’s situation, goals, and how lessons would be structured.</li>
-        <li>If it’s a good fit, we schedule the first lesson and get started.</li>
-      </ol>
+      <h2 id="contact-title">Let’s talk about your child.</h2>
+      <p class="sec-lead">Tell me a little about your child, and I’ll reply within 24 hours. I work with a small number of families each semester, so places are limited.</p>
       <dl class="direct">
         <div><dt>Email</dt><dd><a href="{{ mail_book }}">alex@intellixtutoring.com</a></dd></div>
         <div><dt>WhatsApp</dt><dd><a href="{{ wa_book }}" target="_blank" rel="noopener noreferrer">+385 95 352 1299</a></dd></div>

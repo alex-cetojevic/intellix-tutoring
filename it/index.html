@@ -158,7 +158,7 @@ if (/\/index(\.html)?$/.test(location.pathname)) location.replace(location.pathn
 <section class="opening" aria-labelledby="hero-title">
   <div class="opening-text">
     <h1 id="hero-title">Matematica e Fisica IB online, con un tutor che ha preso 43/45.</h1>
-    <p class="lead">Ripetizioni individuali di Matematica e Fisica IB, preparazione SAT e Bocconi. Tuo figlio o tua figlia studia con un laureato in matematica che ha sostenuto gli stessi esami, e tu ricevi un quadro onesto dei progressi lungo tutto il percorso. Lezioni in italiano, inglese o croato.</p>
+    <p class="lead">Lezioni private di Matematica e Fisica IB, SAT Math e test Bocconi, con un laureato in matematica che ha sostenuto gli stessi esami.</p>
     <div class="actions">
       <a href="#letter" class="btn btn-primary">Prenota una call gratuita</a>
       <a href="{{ wa_book }}" class="link-quiet" target="_blank" rel="noopener noreferrer">Scrivimi su WhatsApp</a>
@@ -193,26 +193,38 @@ if (/\/index(\.html)?$/.test(location.pathname)) location.replace(location.pathn
   </div>
 </section>
 
+<section id="services-teaser" class="svc" aria-labelledby="services-title">
+  <div class="container">
+    <div class="method-head">
+      <h2 id="services-title">Si parte dal risultato che vuoi.</h2>
+      <p class="sec-lead">Ogni percorso è costruito a partire da un obiettivo, per un solo studente alla volta.</p>
+    </div>
+    <ul class="svc-list">
+      <li><a href="/it/services/#final-year"><span class="svc-name">L’ultimo anno</span><span class="svc-result">Il voto che chiede l’università.</span></a></li>
+      <li><a href="/it/services/#first-year"><span class="svc-name">Il primo anno</span><span class="svc-result">Il corso giusto, il livello giusto e voti che tengono.</span></a></li>
+      <li><a href="/it/tutor-sat-matematica/"><span class="svc-name">SAT Math 700+</span><span class="svc-result">Un punteggio in Math che rafforza la candidatura.</span></a></li>
+      <li><a href="/it/preparazione-test-bocconi/"><span class="svc-name">Ammissione Bocconi</span><span class="svc-result">Il punteggio che mette la Bocconi a portata di mano.</span></a></li>
+    </ul>
+    <a href="/it/services/" class="btn btn-secondary">Vedi i percorsi</a>
+  </div>
+</section>
+
 <section class="assure" aria-labelledby="expect-title">
   <div class="container assure-grid">
     <div>
-      <h2 id="expect-title">Cosa aspettarsi, prima di qualsiasi impegno.</h2>
+      <h2 id="expect-title">Saprai sempre come sta andando.</h2>
       <div class="assure-notes">
         <div>
-          <h3>Prima, una chiamata gratuita di 20 minuti</h3>
-          <p>Parliamo di dove si trova adesso tuo figlio o tua figlia, di quali sono gli obiettivi e se sono la persona giusta. Nessun impegno e nessuna pressione. E se non sono ciò che serve, te lo dico.</p>
+          <h3>Prima, una call gratuita di 20 minuti</h3>
+          <p>A che punto è tuo figlio, il risultato che vuoi e se sono la persona giusta per aiutarlo.</p>
+        </div>
+        <div>
+          <h3>Esercizi dopo ogni lezione</h3>
+          <p>Una scheda preparata per tuo figlio, corretta prima della lezione successiva.</p>
         </div>
         <div>
           <h3>Un resoconto scritto ogni 4 settimane</h3>
-          <p>Cosa sta migliorando, cosa richiede ancora lavoro e il piano. Ci sentiamo anche dopo le prime 2 settimane e alla fine di ogni percorso, e nel frattempo puoi scrivermi quando vuoi.</p>
-        </div>
-        <div>
-          <h3>In italiano, inglese o croato</h3>
-          <p>Parlo fluentemente tutte e tre le lingue. Se un concetto risulta più chiaro nella lingua madre, possiamo svolgere l’intera lezione così, quello che aiuta di più ad apprendere.</p>
-        </div>
-        <div>
-          <h3>Online, con appunti dopo ogni lezione</h3>
-          <p>Le lezioni si svolgono su Google Meet con una lavagna condivisa, così i problemi si affrontano in tempo reale. Gli appunti vengono condivisi al termine, così nulla va perso.</p>
+          <p>Cosa sta migliorando, cosa richiede ancora lavoro e il piano.</p>
         </div>
       </div>
     </div>
@@ -233,139 +245,23 @@ if (/\/index(\.html)?$/.test(location.pathname)) location.replace(location.pathn
   </div>
 </section>
 
-<section class="method" aria-labelledby="cycle-title">
-  <div class="container">
-    <div class="method-head">
-      <h2 id="cycle-title">La lezione è solo l’inizio.</h2>
-      <p class="sec-lead">La maggior parte dei tutor arriva, spiega qualcosa e sparisce. Da Intellix, ogni sessione fa parte di un ciclo continuo, così gli studenti progrediscono anche tra una lezione e l’altra, non solo durante.</p>
-    </div>
-    <div class="method-grid">
-      <figure class="doc-figure">
-        <div class="doc doc--work">
-          <p class="doc-head"><span>Scheda &middot; Derivate</span><span>Esercizio 3</span></p>
-          <p class="doc-q">Deriva <span class="math"><i>f</i>(<i>x</i>) = sin(2<i>x</i>)</span>.</p>
-          <p class="worksheet-math"><i>f</i>&thinsp;&prime;(<i>x</i>) = <span class="pen pen--circle-wide">cos(2<i>x</i>){% include pen.html v="circle-wide" %}</span></p>
-          <p class="marking-note">manca la regola della catena</p>
-          <p class="doc-fix">Deriva anche l’interno: il 2 di sin(2<i>x</i>) va davanti.</p>
-          <p class="worksheet-math"><i>f</i>&thinsp;&prime;(<i>x</i>) = <strong>2</strong> cos(2<i>x</i>)</p>
-        </div>
-        <figcaption>Gli errori si correggono prima della lezione successiva, e quelli che si ripetono finiscono nella lista di trappole personali dello studente.</figcaption>
-      </figure>
-      <ol class="method-steps">
-        <li>
-          <h3>La lezione</h3>
-          <p>Lavoriamo insieme sull’argomento, costruendo la comprensione dai fondamentali, non dalle scorciatoie. Ogni sessione finisce con un’idea chiara di cosa esercitare prima della volta successiva.</p>
-        </li>
-        <li>
-          <h3>La scheda di esercizi</h3>
-          <p>Preparo una serie di esercizi su misura, focalizzati esattamente su quello che abbiamo trattato. Lo studente li svolge in autonomia, mettendo in pratica quello che ha appena imparato.</p>
-        </li>
-        <li>
-          <h3>Il feedback</h3>
-          <p>Rivedo ogni risposta. I malintesi vengono chiariti prima della sessione successiva, le lacune segnalate per tempo e nulla passa inosservato. Il progresso si accumula lezione dopo lezione.</p>
-        </li>
-      </ol>
+<section id="about-preview" class="about" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <h2 id="about-title">Un tutor che ci è passato.</h2>
+    <div>
+      <p class="about-lead">Sono laureato in matematica ed ex studente IB. Ho preso 43/45, con 7 in Matematica AA HL e 7 in Fisica HL, quindi so esattamente cosa sta affrontando tuo figlio. Insegno in italiano, inglese o croato.</p>
+      <a href="/it/about/" class="btn btn-secondary">Scopri di più su Alex</a>
     </div>
   </div>
 </section>
 
 {% include guide.html %}
 
-<section id="about-preview" class="about" aria-labelledby="about-title">
-  <div class="container about-grid">
-    <h2 id="about-title">Un tutor che ci è passato.</h2>
-    <div>
-      <p class="about-lead">Sono un laureato in matematica ed ex studente IB che ha chiuso con 43/45, tra cui un 7 in Mathematics AA HL, un 7 in Physics HL e una A nella Extended Essay di Matematica. Non è solo un numero. Significa che so esattamente cosa vivono gli studenti IB, e so come guidarli con metodo e sicurezza.</p>
-      <ul class="about-list">
-        <li>Laurea triennale in Matematica con una media di 29.3/30 all’Università di Trieste.</li>
-        <li>Oltre 1000 ore di tutoring di IB, SAT e matematica e fisica universitaria in <a href="/it/ib-tutor/">scuole internazionali in tutta Europa</a>.</li>
-        <li>Ex atleta della nazionale giovanile di beach volleyball: porta disciplina e mentalità di crescita in ogni sessione.</li>
-        <li>Approccio calmo, strutturato e orientato alla chiarezza. Gli studenti capiscono i concetti a fondo, non li memorizzano e basta.</li>
-      </ul>
-      <a href="/it/about/" class="btn btn-secondary">Scopri di più su Alex</a>
-    </div>
-  </div>
-</section>
-
-<section id="services-teaser" class="svc" aria-labelledby="services-title">
-  <div class="container">
-    <div class="method-head">
-      <h2 id="services-title">Si parte dal risultato che vuoi.</h2>
-      <p class="sec-lead">Ogni percorso è costruito a partire da un obiettivo, per un solo studente alla volta.</p>
-    </div>
-    <div class="svc-list">
-      <article>
-        <h3>L’ultimo anno</h3>
-        <div>
-          <p class="svc-result">Il voto che chiede l’università.</p>
-          <p>Due lezioni private a settimana da settembre ad aprile, con l’IA Coach incluso. Si prenota un semestre alla volta.</p>
-          <div class="svc-links">
-          <a href="/it/ripetizioni-matematica-ib/" class="link-arrow">Matematica IB in dettaglio</a> <a href="/it/ib-physics-tutor/" class="link-arrow">Fisica IB in dettaglio</a>
-          </div>
-        </div>
-      </article>
-      <article>
-        <h3>Il primo anno</h3>
-        <div>
-          <p class="svc-result">Il corso giusto, il livello giusto e voti che tengono.</p>
-          <p>Due lezioni private a settimana da settembre ad aprile, con l’IA Coach incluso. Si prenota un semestre alla volta.</p>
-          <div class="svc-links">
-          <a href="/it/ripetizioni-matematica-ib/" class="link-arrow">Matematica IB in dettaglio</a> <a href="/it/ib-physics-tutor/" class="link-arrow">Fisica IB in dettaglio</a>
-          </div>
-        </div>
-      </article>
-      <article>
-        <h3>SAT Math 700+</h3>
-        <div>
-          <p class="svc-result">Un punteggio in Math che rafforza la candidatura.</p>
-          <p>8 settimane e 16 lezioni private, con 3 test ufficiali rivisti insieme.</p>
-          <div class="svc-links">
-          <a href="/it/tutor-sat-matematica/" class="link-arrow">SAT Math in dettaglio</a>
-          </div>
-        </div>
-      </article>
-      <article>
-        <h3>Ammissione Bocconi</h3>
-        <div>
-          <p class="svc-result">Il punteggio che mette la Bocconi a portata di mano.</p>
-          <p>10 settimane e 20 lezioni private, con 2 simulazioni a tempo riviste insieme.</p>
-          <div class="svc-links">
-          <a href="/it/preparazione-test-bocconi/" class="link-arrow">Test Bocconi in dettaglio</a>
-          </div>
-        </div>
-      </article>
-    </div>
-    <a href="/it/services/" class="btn btn-secondary">Vedi i percorsi</a>
-  </div>
-</section>
-
-<section class="terms" aria-labelledby="how-title">
-  <div class="container about-grid">
-    <div>
-      <h2 id="how-title">Come funziona, in parole semplici.</h2>
-      <p class="sec-lead">Le domande che i genitori di solito devono fare, a cui rispondo qui, così non serve chiederle.</p>
-    </div>
-    <dl class="rows">
-      <div class="row"><dt>Durata delle lezioni</dt><dd>60 minuti, individuali, su Google Meet con una lavagna condivisa.</dd></div>
-      <div class="row"><dt>Ritmo</dt><dd>Due lezioni a settimana: mantengono lo slancio e lasciano tempo per esercitarsi. Fino a quattro a settimana prima di una simulazione d’esame.</dd></div>
-      <div class="row"><dt>Spostare una lezione</dt><dd>Gratuito con almeno 24 ore di preavviso. Con meno preavviso, la lezione conta come usata. Se annullo io una lezione, la recuperiamo sempre.</dd></div>
-      <div class="row"><dt>Tra una lezione e l’altra</dt><dd>Ogni percorso include domande brevi su WhatsApp, con risposta entro un giorno lavorativo, per non restare bloccati.</dd></div>
-      <div class="row"><dt>Se i progressi si fermano</dt><dd>Cambio approccio, e te lo dico. Preferisco una conversazione onesta piuttosto che insistere su qualcosa che non funziona.</dd></div>
-      <div class="row"><dt>Tariffe</dt><dd>Un prezzo fisso per ogni percorso, mai a ore. Ogni servizio inizia con le prime 2 settimane a pagamento, che contano nel prezzo. Ti dico le tariffe nella chiamata gratuita di 20 minuti.</dd></div>
-    </dl>
-  </div>
-</section>
-
 <section id="contact" class="talk" aria-labelledby="contact-title">
   <div class="container write">
     <div>
-      <h2 id="contact-title">Parliamo del tuo studente.</h2>
-      <p class="sec-lead">Dimmi qualcosa sulla situazione e sugli obiettivi dello studente, e ti rispondo con i prossimi passi e gli orari disponibili per una chiamata conoscitiva gratuita. Ogni semestre seguo un numero ristretto di famiglie, quindi i posti sono limitati.</p>
-      <ol class="next" aria-label="Cosa succede dopo">
-        <li>Ti rispondo entro 24 ore con gli orari disponibili per una chiamata conoscitiva gratuita di 20 minuti.</li>
-        <li>Parliamo della situazione dello studente, dei suoi obiettivi e di come sarebbero strutturate le lezioni.</li>
-        <li>Se è la scelta giusta, fissiamo la prima lezione e si parte.</li>
-      </ol>
+      <h2 id="contact-title">Parliamo di tuo figlio.</h2>
+      <p class="sec-lead">Raccontami qualcosa di tuo figlio e ti rispondo entro 24 ore. Ogni semestre seguo un numero ristretto di famiglie, quindi i posti sono limitati.</p>
       <dl class="direct">
         <div><dt>Email</dt><dd><a href="{{ mail_book }}">alex@intellixtutoring.com</a></dd></div>
         <div><dt>WhatsApp</dt><dd><a href="{{ wa_book }}" target="_blank" rel="noopener noreferrer">+385 95 352 1299</a></dd></div>
