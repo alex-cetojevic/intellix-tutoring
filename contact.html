@@ -167,44 +167,40 @@ letter: true
 {% include header.html %}
 
 <section class="page-hero" aria-labelledby="page-title">
-  <div class="container write">
-    <div>
+  <div class="container write write--contact">
+    <div class="write-intro">
       <h1 id="page-title">Book a free intro call.</h1>
-      <p class="lead">A free 20-minute call to understand where your student is, what's not working, and whether I'm the right fit. No commitment, no pressure.</p>
+      <p class="lead">A free 20-minute call to understand where your student is, what’s not working, and whether I’m the right fit. No commitment, no pressure.</p>
       <dl class="direct">
         <div><dt>Email</dt><dd><a href="{{ mail_book }}">alex@intellixtutoring.com</a></dd></div>
         <div><dt>WhatsApp</dt><dd><a href="{{ wa_book }}" target="_blank" rel="noopener noreferrer">+385 95 352 1299</a></dd></div>
       </dl>
     </div>
     {% include letter.html %}
-  </div>
-</section>
-
-<section class="section" aria-labelledby="expect-title">
-  <div class="container split">
-    <div class="split-head">
+    <div class="write-expect">
       <h2 id="expect-title">What to expect</h2>
-    </div>
-    <ol class="steps steps--plain split-body">
+      <ol class="steps steps--plain">
       <li>
         <span class="step-n" aria-hidden="true">1</span>
         <p>Send a message with a brief description of the student and their subject.</p>
       </li>
       <li>
         <span class="step-n" aria-hidden="true">2</span>
-        <p>I'll reply within 24 hours with available times for a free 20-minute intro call.</p>
+        <p>I’ll reply within 24 hours with available times for a free 20-minute intro call.</p>
       </li>
       <li>
         <span class="step-n" aria-hidden="true">3</span>
-        <p>We discuss the student's situation, goals, and how lessons would be structured.</p>
+        <p>We discuss the student’s situation, goals, and how lessons would be structured.</p>
       </li>
       <li>
         <span class="step-n" aria-hidden="true">4</span>
-        <p>If it's a good fit, we schedule the first lesson and get started.</p>
+        <p>If it’s a good fit, we schedule the first lesson and get started.</p>
       </li>
     </ol>
+    </div>
   </div>
 </section>
+
 
 {% include footer.html %}
 </body>

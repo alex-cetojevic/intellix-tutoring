@@ -4,8 +4,24 @@
   const form = document.querySelector('.guide-form');
   if (!form) return;
   const d = form.dataset;
+  // Our own message, in the page's language, in place of the browser's bubble
+  const field = form.querySelector('.input');
+  const error = document.createElement('p');
+  Object.assign(error, { className: 'form-error', id: 'guideError' });
+  error.setAttribute('role', 'alert');
+  form.querySelector('.guide-row').after(error);
+  form.noValidate = true;
+  const check = () => {
+    const ok = field.checkValidity();
+    error.textContent = ok ? '' : d.invalid;
+    if (ok) { field.removeAttribute('aria-invalid'); field.removeAttribute('aria-describedby'); }
+    else { field.setAttribute('aria-invalid', 'true'); field.setAttribute('aria-describedby', 'guideError'); }
+    return ok;
+  };
+  field.addEventListener('input', () => { if (error.textContent) check(); });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!check()) { field.focus(); return; }
     const btn = form.querySelector('button');
     btn.disabled = true;
     btn.textContent = d.busy;
