@@ -31,14 +31,12 @@
 .words blockquote { margin: 0; font-family: var(--font-display); text-wrap: balance; }
 .words figcaption { margin-top: 20px; font-size: 16px; color: var(--muted); }
 .words .container { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
-.words-lead { grid-column: 1 / -1; max-width: 62rem; }
+.words-lead { grid-column: 1 / 11; }
 .words-lead blockquote { font-size: clamp(32px, 4.3vw, 68px); line-height: 1.1; font-weight: 300; letter-spacing: -0.025em; color: var(--accent-deep); text-indent: -0.33em; }
-.words-pair { grid-column: 1 / -1; margin-top: clamp(56px, 5.5vw, 88px); padding-top: clamp(32px, 3vw, 48px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(48px, 8vw, 128px); }
-.words-pair blockquote { font-size: clamp(22px, 2.1vw, 31px); line-height: 1.32; letter-spacing: -0.01em; text-wrap: pretty; text-indent: -0.33em; }
-.words .claim { grid-column: 1 / -1; margin-top: clamp(48px, 4.5vw, 72px); padding-top: 28px; border-top: 1px solid var(--border); max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px clamp(48px, 8vw, 128px); align-items: baseline; }
-.words .footnote { margin: 0; }
-.words .footnote p { margin: 0; }
-.words .claim-text { max-width: none; font-family: var(--font-display); font-size: 21px; line-height: 1.4; color: var(--ink); }
+.words-pair { grid-column: 5 / 13; margin-top: clamp(72px, 9vw, 144px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(40px, 5vw, 80px); }
+.words-pair blockquote { font-size: clamp(21px, 1.7vw, 26px); line-height: 1.38; text-wrap: pretty; text-indent: -0.33em; }
+.words .claim { grid-column: 5 / 13; margin-top: clamp(64px, 7vw, 112px); max-width: 36em; }
+.words .claim-text { font-family: var(--font-sans); font-size: 18px; line-height: 1.6; color: var(--ink); }
 .words .footnote::before { display: none; }
 
 /* ── DOCUMENTS ── the report and the marked worksheet, as sheets of paper */
@@ -80,6 +78,7 @@
 .svc-list article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px var(--gap); padding: clamp(32px, 3.6vw, 52px) 0; border-top: 1px solid var(--border); }
 .home .svc-list h3 { font-weight: 300; font-size: clamp(27px, 2.8vw, 40px); line-height: 1.15; letter-spacing: -0.015em; }
 .svc-list p { max-width: 36em; color: var(--ink-soft); }
+.svc-list .svc-result { margin-bottom: 10px; font-family: var(--font-display); font-size: 23px; line-height: 1.3; color: var(--ink); }
 .svc-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 32px; }
 .svc-links a { min-height: 44px; color: var(--ink); font-size: 16px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 1px; text-underline-offset: 7px; }
 .svc-links a:hover { color: var(--accent); text-underline-offset: 7px; }
@@ -130,5 +129,5 @@
   .opening .actions .btn { width: 100%; }
   .opening .actions .link-quiet { margin: 0 auto; }
   .opening .microcopy { text-align: center; }
-  .words-pair, .words .claim { grid-template-columns: minmax(0, 1fr); }
+  .words-pair { grid-template-columns: minmax(0, 1fr); }
 }
