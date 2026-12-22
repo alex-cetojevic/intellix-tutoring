@@ -17,6 +17,7 @@
     startBtn: 'Inizia la simulazione',
     answered: 'Risposte',
     submit: 'Consegna',
+    keep: 'Continua',
     confirm: (n, total) => 'Hai risposto a ' + n + ' domande su ' + total + '. Vuoi consegnare?',
     result: 'Il tuo risultato',
     outOf: 'su',
@@ -51,6 +52,7 @@
     startBtn: 'Start the drill',
     answered: 'Answered',
     submit: 'Submit',
+    keep: 'Keep going',
     confirm: (n, total) => 'You answered ' + n + ' of ' + total + ' questions. Submit now?',
     result: 'Your result',
     outOf: 'out of',
@@ -152,7 +154,10 @@
   const bar = el('div', 'drill-bar',
     '<span><b class="drill-time"></b></span>' +
     '<span>' + T.answered + ' <b class="drill-count">0</b>/' + items.length + '</span>' +
-    '<button type="button" class="btn btn-primary">' + T.submit + '</button>');
+    '<button type="button" class="btn btn-primary">' + T.submit + '</button>' +
+    '<div class="drill-ask" role="group" aria-labelledby="drillAsk"><span id="drillAsk"></span><div>' +
+    '<button type="button" class="btn btn-primary drill-yes">' + T.submit + '</button>' +
+    '<button type="button" class="btn btn-secondary drill-no">' + T.keep + '</button></div></div>');
   document.body.append(bar);
   const timeEl = bar.querySelector('.drill-time');
   const countEl = bar.querySelector('.drill-count');
@@ -239,6 +244,8 @@
   }
 
   function finish(timedOut, quiet) {
+    asked = null;
+    bar.classList.remove('is-asking');
     clearInterval(tick);
     state.used = MINUTES * 60 - secondsLeft();
     state.status = 'done';
@@ -349,14 +356,28 @@
     }
   }
 
-  function submit() {
-    if (window.confirm(T.confirm(Object.keys(state.answers).length, items.length))) finish(false, false);
+  // Submitting asks once more, inside the bar
+  let asked = null;   // the button that asked, so focus can go back to it
+  function ask(from) {
+    asked = from;
+    bar.querySelector('#drillAsk').textContent = T.confirm(Object.keys(state.answers).length, items.length);
+    bar.classList.add('is-asking');
+    barRoom();
+    bar.querySelector('.drill-yes').focus();
+  }
+  function unask() {
+    bar.classList.remove('is-asking');
+    barRoom();
+    if (asked) asked.focus({ preventScroll: true });
+    asked = null;
   }
 
   // --- events ---------------------------------------------------------------
   start.querySelector('button').addEventListener('click', begin);
-  bar.querySelector('button').addEventListener('click', submit);
-  endWrap.querySelector('button').addEventListener('click', submit);
+  [bar, endWrap].forEach((box) => box.querySelector('button').addEventListener('click', (e) => ask(e.currentTarget)));
+  bar.querySelector('.drill-yes').addEventListener('click', () => finish(false, false));
+  bar.querySelector('.drill-no').addEventListener('click', unask);
+  bar.addEventListener('keydown', (e) => { if (e.key === 'Escape' && asked) unask(); });
   result.addEventListener('click', (e) => { if (e.target.closest('.drill-retry')) reset(); });
   result.addEventListener('submit', (e) => { e.preventDefault(); mail(e.target); });
   article.addEventListener('click', (e) => {

@@ -167,8 +167,8 @@ letter: true
 {% include header.html %}
 
 <section class="page-hero" aria-labelledby="page-title">
-  <div class="container write">
-    <div>
+  <div class="container write write--contact">
+    <div class="write-intro">
       <h1 id="page-title">Prenota una chiamata gratuita.</h1>
       <p class="lead">Una chiamata conoscitiva gratuita di 20 minuti per capire dove si trova il tuo studente, cosa non funziona e se sono la persona giusta. Nessun impegno, nessuna pressione.</p>
       <dl class="direct">
@@ -177,15 +177,9 @@ letter: true
       </dl>
     </div>
     {% include letter.html %}
-  </div>
-</section>
-
-<section class="section" aria-labelledby="expect-title">
-  <div class="container split">
-    <div class="split-head">
+    <div class="write-expect">
       <h2 id="expect-title">Cosa aspettarsi</h2>
-    </div>
-    <ol class="steps steps--plain split-body">
+      <ol class="steps steps--plain">
       <li>
         <span class="step-n" aria-hidden="true">1</span>
         <p>Scrivi un messaggio con una breve descrizione dello studente e della materia.</p>
@@ -203,8 +197,10 @@ letter: true
         <p>Se è la scelta giusta, fissiamo la prima lezione e si parte.</p>
       </li>
     </ol>
+    </div>
   </div>
 </section>
+
 
 {% include footer.html %}
 </body>

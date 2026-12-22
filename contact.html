@@ -167,8 +167,8 @@ letter: true
 {% include header.html %}
 
 <section class="page-hero" aria-labelledby="page-title">
-  <div class="container write">
-    <div>
+  <div class="container write write--contact">
+    <div class="write-intro">
       <h1 id="page-title">Book a free intro call.</h1>
       <p class="lead">A free 20-minute call to understand where your student is, what’s not working, and whether I’m the right fit. No commitment, no pressure.</p>
       <dl class="direct">
@@ -177,15 +177,9 @@ letter: true
       </dl>
     </div>
     {% include letter.html %}
-  </div>
-</section>
-
-<section class="section" aria-labelledby="expect-title">
-  <div class="container split">
-    <div class="split-head">
+    <div class="write-expect">
       <h2 id="expect-title">What to expect</h2>
-    </div>
-    <ol class="steps steps--plain split-body">
+      <ol class="steps steps--plain">
       <li>
         <span class="step-n" aria-hidden="true">1</span>
         <p>Send a message with a brief description of the student and their subject.</p>
@@ -203,8 +197,10 @@ letter: true
         <p>If it’s a good fit, we schedule the first lesson and get started.</p>
       </li>
     </ol>
+    </div>
   </div>
 </section>
+
 
 {% include footer.html %}
 </body>
