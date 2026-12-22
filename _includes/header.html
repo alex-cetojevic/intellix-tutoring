@@ -5,6 +5,7 @@
   booking bar at the bottom (styles.css). Contact pages have no bar, so they do not get it either.
 {%- endcomment -%}
 {%- include contact-urls.html -%}
+{%- if page.letter -%}{%- assign book = '#letter' -%}{%- elsif page.locale == 'it_IT' -%}{%- assign book = '/it/contact/' -%}{%- else -%}{%- assign book = '/contact/' -%}{%- endif -%}
 {%- if page.locale == 'it_IT' -%}
   {%- assign root = '/it/' -%}
   {%- assign t_services = 'Servizi' -%}
@@ -72,7 +73,7 @@
     </div>
   </nav>
   <div class="mobile-menu-foot">
-    <a href="{{ root }}contact/" class="btn btn-primary">{{ t_cta }}</a>
+    <a href="{{ book }}" class="btn btn-primary">{{ t_cta }}</a>
     <div class="mobile-menu-direct">
       <a href="{{ wa_book }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a href="{{ mail_book }}">Email</a>
@@ -96,10 +97,10 @@
         <span class="lang-switch-rule" aria-hidden="true"></span>
         <a href="{{ url_it }}" lang="it"{% if page.locale == 'it_IT' %} aria-current="true"{% endif %}>IT</a>
       </div>
-      <a href="{{ root }}contact/" class="btn btn-primary btn-sm">{{ t_cta }}</a>
+      <a href="{{ book }}" class="btn btn-primary btn-sm">{{ t_cta }}</a>
     </nav>
     {%- unless page.url == '/contact/' or page.url == '/it/contact/' %}
-    <a href="{{ root }}contact/" class="btn btn-primary header-cta"{% if page.locale == 'it_IT' %} aria-label="{{ t_cta }}"{% endif %}>{{ t_cta_short }}</a>
+    <a href="{{ book }}" class="btn btn-primary header-cta"{% if page.locale == 'it_IT' %} aria-label="{{ t_cta }}"{% endif %}>{{ t_cta_short }}</a>
     {%- endunless %}
     <button type="button" class="menu-toggle" id="hamburger" aria-label="{{ t_open }}" aria-controls="mobileMenu" aria-expanded="false">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14"/></svg>

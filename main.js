@@ -16,6 +16,8 @@
   }
   openBtn.addEventListener('click', () => setOpen(true));
   closeBtn.addEventListener('click', () => setOpen(false));
+  // The booking button points at the letter on the same page: close the panel, then let it scroll there
+  menu.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) setOpen(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !menu.hidden) setOpen(false);
   });
