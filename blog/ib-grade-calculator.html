@@ -12,7 +12,7 @@ guide: true
 <html lang="en">
 <head>
 {% include head.html %}
-<script src="/grade-calculator.js" defer></script>
+<script src="/grade-calculator.js?v={{ site.time | date: '%s' }}" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
