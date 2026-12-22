@@ -2,6 +2,7 @@
 Run: python3 tools/parents-guide/build.py <work folder>   (needs Google Chrome; covers need Pillow)
 Facts come from the published articles: ib-grade-calculator, drop-ib-maths-hl-to-sl, ib-math-ia-criteria
 and ib-math-ia-first-draft. If one of those changes, change it here too."""
+import re
 import pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 WORK = pathlib.Path(sys.argv[1]).resolve(); WORK.mkdir(parents=True, exist_ok=True)
@@ -9,10 +10,12 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 F = (ROOT / 'fonts').as_uri()
 
 CSS = f"""
-@font-face {{ font-family: H; src: url({F}/hedvig-letters-serif-latin-400-normal.woff2); }}
-@font-face {{ font-family: HX; src: url({F}/hedvig-letters-serif-latin-ext-400-normal.woff2); }}
-@font-face {{ font-family: S; font-weight: 100 900; src: url({F}/libre-franklin-latin-wght-normal.woff2); }}
-@font-face {{ font-family: SX; font-weight: 100 900; src: url({F}/libre-franklin-latin-ext-subset-wght-normal.woff2); }}
+@font-face {{ font-family: H; font-weight: 300; src: url({F}/newsreader-display-latin-300-normal.woff2); }}
+@font-face {{ font-family: H; font-weight: 400; src: url({F}/newsreader-text-latin-400-normal.woff2); }}
+@font-face {{ font-family: HX; font-weight: 300; src: url({F}/newsreader-display-latin-ext-300-normal.woff2); }}
+@font-face {{ font-family: HX; font-weight: 400; src: url({F}/newsreader-text-latin-ext-400-normal.woff2); }}
+@font-face {{ font-family: S; font-weight: 100 900; src: url({F}/hanken-grotesk-latin-wght-normal.woff2); }}
+@font-face {{ font-family: SX; font-weight: 100 900; src: url({F}/hanken-grotesk-latin-ext-wght-normal.woff2); }}
 @page {{ size: 210mm 297mm; margin: 0; }}
 * {{ box-sizing: border-box; margin: 0; }}
 html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
@@ -21,7 +24,7 @@ body {{ font: 400 11pt/1.6 S, SX, sans-serif; color: #4F3D39; }}
 .p:last-child {{ break-after: auto; }}
 .run {{ display: flex; justify-content: space-between; padding-bottom: 3.5mm; margin-bottom: 15mm; border-bottom: .35mm solid #C9A978; font-size: 8.5pt; color: #6F5F59; }}
 h1, h2, h3, .big {{ font-family: H, HX, serif; font-weight: 400; color: #261615; }}
-h2 {{ font-size: 31pt; line-height: 1.1; letter-spacing: -.02em; max-width: 150mm; text-wrap: balance; }}
+h2 {{ font-weight: 300; font-size: 33pt; line-height: 1.1; letter-spacing: -.02em; max-width: 150mm; text-wrap: balance; }}
 h3 {{ font-size: 15pt; line-height: 1.25; }}
 .lead {{ margin-top: 6mm; font-size: 12.5pt; line-height: 1.6; max-width: 148mm; }}
 strong {{ font-weight: 600; color: #261615; }}
@@ -46,7 +49,7 @@ li::before {{ content: ""; position: absolute; left: 0; top: 4.4mm; width: 3.6mm
 .wine {{ background: #43151A; color: #EDE1DA; }} .wine h1, .wine h2, .wine h3, .wine strong {{ color: #fff; }}
 .cover {{ display: flex; flex-direction: column; justify-content: space-between; padding: 26mm 24mm; }}
 .lock {{ font-family: H; font-size: 19pt; color: #fff; }} .lock small {{ font: 600 7.5pt S; letter-spacing: .2em; margin-left: 3mm; padding-left: 3.5mm; border-left: .25mm solid #C9A978; }}
-h1 {{ font-size: 62pt; line-height: 1.02; letter-spacing: -.028em; }}
+h1 {{ font-weight: 300; font-size: 66pt; line-height: 1.02; letter-spacing: -.028em; }}
 .cover .sub {{ margin-top: 9mm; padding-top: 7mm; border-top: .35mm solid #C9A978; font-size: 15pt; line-height: 1.5; max-width: 125mm; }}
 .wine .rows, .wine .rows > div {{ border-color: rgba(255,255,255,.2); }}
 .wine a {{ color: #fff; text-decoration-color: #C9A978; text-underline-offset: 1mm; }}
@@ -133,7 +136,7 @@ IT = dict(lang='it', doc="La matematica IB per i genitori", run="La matematica I
  url='https://intellixtutoring.com/it/contact/', urltext='intellixtutoring.com/it/contact')
 
 for t, name in ((EN, 'ib-maths-for-parents'), (IT, 'matematica-ib-per-genitori')):
-    html = WORK / f'{name}.html'; html.write_text(book(t))
+    html = WORK / f'{name}.html'; html.write_text(re.sub(r"(?<=\w)'(?=\w)", '’', book(t)))
     subprocess.run([CHROME, '--headless=new', '--no-pdf-header-footer', f'--print-to-pdf={ROOT}/guides/{name}.pdf', html.as_uri()], check=True, capture_output=True, timeout=60)
     png = WORK / f'{name}.png'
     subprocess.run([CHROME, '--headless=new', '--window-size=794,1123', f'--screenshot={png}', html.as_uri()], check=True, capture_output=True, timeout=60)
