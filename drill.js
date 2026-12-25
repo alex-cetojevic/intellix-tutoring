@@ -20,6 +20,7 @@
     startBtn: 'Inizia la simulazione',
     answered: 'Risposte',
     submit: 'Consegna',
+    keep: 'Continua',
     confirm: (n, total) => 'Hai risposto a ' + n + ' domande su ' + total + '. Vuoi consegnare?',
     result: 'Il tuo risultato',
     outOf: 'su',
@@ -68,6 +69,7 @@
     startBtn: 'Start the drill',
     answered: 'Answered',
     submit: 'Submit',
+    keep: 'Keep going',
     confirm: (n, total) => 'You answered ' + n + ' of ' + total + ' questions. Submit now?',
     result: 'Your result',
     outOf: 'out of',
@@ -195,7 +197,10 @@
     '<span><b class="drill-time"></b></span>' +
     (paged ? '<span>' + T.screen + ' <b class="sim-now"></b>/' + screens.length + '</span>' : '') +
     '<span class="drill-answered">' + T.answered + ' <b class="drill-count">0</b>/' + items.length + '</span>' +
-    '<button type="button" class="btn btn-primary">' + T.submit + '</button>');
+    '<button type="button" class="btn btn-primary">' + T.submit + '</button>' +
+    '<div class="drill-ask" role="group" aria-labelledby="drillAsk"><span id="drillAsk"></span><div>' +
+    '<button type="button" class="btn btn-primary drill-yes">' + T.submit + '</button>' +
+    '<button type="button" class="btn btn-secondary drill-no">' + T.keep + '</button></div></div>');
   document.body.append(bar);
   const timeEl = bar.querySelector('.drill-time');
   const countEl = bar.querySelector('.drill-count');
@@ -292,9 +297,9 @@
 
   let pressed = 0;
   function advance() {
-    if (state.screen === screens.length - 1) { submit(); return; }
     if (Date.now() - pressed < 600) return;   // a double click must not skip a screen: there is no way back
     pressed = Date.now();
+    if (asked) unask();
     clockScreen();
     state.screen++;
     state.shown = Date.now();
@@ -316,6 +321,8 @@
   }
 
   function finish(timedOut, quiet) {
+    asked = null;
+    bar.classList.remove('is-asking');
     clearInterval(tick);
     if (paged) clockScreen();
     state.used = MINUTES * 60 - secondsLeft();
@@ -438,16 +445,30 @@
     }
   }
 
-  function submit() {
-    if (window.confirm(T.confirm(Object.keys(state.answers).length, items.length))) finish(false, false);
+  // Submitting asks once more, inside the bar
+  let asked = null;   // the button that asked, so focus can go back to it
+  function ask(from) {
+    asked = from;
+    bar.querySelector('#drillAsk').textContent = T.confirm(Object.keys(state.answers).length, items.length);
+    bar.classList.add('is-asking');
+    barRoom();
+    bar.querySelector('.drill-yes').focus();
+  }
+  function unask() {
+    bar.classList.remove('is-asking');
+    barRoom();
+    if (asked) asked.focus({ preventScroll: true });
+    asked = null;
   }
 
   // --- events ---------------------------------------------------------------
   start.querySelector('button').addEventListener('click', begin);
-  const forward = paged ? advance : submit;
-  bar.querySelector('button').addEventListener('click', forward);
-  endWrap.querySelector('button').addEventListener('click', forward);
-  if (paged) endWrap.querySelector('.sim-quit').addEventListener('click', submit);
+  const forward = (e) => { if (paged && state.screen < screens.length - 1) advance(); else ask(e.currentTarget); };
+  [bar, endWrap].forEach((box) => box.querySelector('button').addEventListener('click', forward));
+  if (paged) endWrap.querySelector('.sim-quit').addEventListener('click', (e) => ask(e.currentTarget));
+  bar.querySelector('.drill-yes').addEventListener('click', () => finish(false, false));
+  bar.querySelector('.drill-no').addEventListener('click', unask);
+  bar.addEventListener('keydown', (e) => { if (e.key === 'Escape' && asked) unask(); });
   result.addEventListener('click', (e) => { if (e.target.closest('.drill-retry')) reset(); });
   result.addEventListener('submit', (e) => { e.preventDefault(); mail(e.target); });
   article.addEventListener('click', (e) => {

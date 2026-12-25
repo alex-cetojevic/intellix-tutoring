@@ -6,6 +6,7 @@ og_type: 'website'
 locale: 'it_IT'
 hreflang_en: 'https://intellixtutoring.com/contact/'
 hreflang_it: 'https://intellixtutoring.com/it/contact/'
+letter: true
 ---
 <!DOCTYPE html>
 <html lang="it">
@@ -166,54 +167,19 @@ hreflang_it: 'https://intellixtutoring.com/it/contact/'
 {% include header.html %}
 
 <section class="page-hero" aria-labelledby="page-title">
-  <div class="container">
-    <p class="eyebrow">Contattami</p>
-    <h1 id="page-title">Prenota una chiamata gratuita.</h1>
-    <p class="lead dropcap">Una chiamata conoscitiva gratuita di 20 minuti per capire dove si trova il tuo studente, cosa non funziona e se sono la persona giusta. Nessun impegno, nessuna pressione.</p>
-    <div class="actions">
-      <a href="{{ mail_book }}" class="btn btn-primary">Mandami una email</a>
-      <a href="{{ wa_book }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Scrivimi su WhatsApp</a>
-    </div>
-    <p class="microcopy">Tutti e due aprono un breve messaggio già pronto. Ti rispondo entro 24 ore con gli orari per la call.</p>
-  </div>
-</section>
-
-<section id="contact" class="section section--tint" aria-labelledby="contact-title">
-  <div class="container contact">
-    <div class="contact-info">
-      <h2 id="contact-title">Contattami direttamente.</h2>
-      <p class="sec-lead">Preferisci scrivere direttamente? Ti rispondo entro 24 ore. Usa il canale che preferisci.</p>
+  <div class="container write write--contact">
+    <div class="write-intro">
+      <h1 id="page-title">Prenota una chiamata gratuita.</h1>
+      <p class="lead">Una chiamata conoscitiva gratuita di 20 minuti per capire dove si trova il tuo studente, cosa non funziona e se sono la persona giusta. Nessun impegno, nessuna pressione.</p>
       <dl class="direct">
         <div><dt>Email</dt><dd><a href="{{ mail_book }}">alex@intellixtutoring.com</a></dd></div>
         <div><dt>WhatsApp</dt><dd><a href="{{ wa_book }}" target="_blank" rel="noopener noreferrer">+385 95 352 1299</a></dd></div>
       </dl>
     </div>
-
-    <div class="form-card email-card">
-      <h3 class="email-card-title">Scrivimi una email</h3>
-      <p class="email-card-lead">Raccontami qualcosa dello studente. Queste informazioni mi aiutano a risponderti con il piano giusto:</p>
-      <ul class="email-card-list">
-        <li>Materia e livello, per esempio IB Maths AA HL</li>
-        <li>Scuola e anno</li>
-        <li>Il prossimo test o la prossima scadenza</li>
-        <li>Cosa non sta funzionando adesso</li>
-      </ul>
-      <div class="email-card-actions">
-        <a href="{{ mail_book }}" class="btn btn-primary">Mandami una email</a>
-        <a href="{{ wa_book }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Scrivimi su WhatsApp</a>
-      </div>
-      <p class="form-note">Il pulsante non apre nulla? Scrivi a <strong>alex@intellixtutoring.com</strong> <button type="button" class="copy-email" data-copy="alex@intellixtutoring.com" data-done="Copiato">Copia</button></p>
-      <p class="form-note">Rispondo entro 24 ore con gli orari disponibili per la call. Se lo studente ha meno di 18 anni, dovrebbe scrivermi un genitore o tutore, oppure metterlo in copia. <a href="/it/informativa-privacy/">Informativa privacy</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="expect-title">
-  <div class="container split">
-    <div class="split-head">
+    {% include letter.html %}
+    <div class="write-expect">
       <h2 id="expect-title">Cosa aspettarsi</h2>
-    </div>
-    <ol class="steps steps--plain split-body">
+      <ol class="steps steps--plain">
       <li>
         <span class="step-n" aria-hidden="true">1</span>
         <p>Scrivi un messaggio con una breve descrizione dello studente e della materia.</p>
@@ -231,8 +197,10 @@ hreflang_it: 'https://intellixtutoring.com/it/contact/'
         <p>Se è la scelta giusta, fissiamo la prima lezione e si parte.</p>
       </li>
     </ol>
+    </div>
   </div>
 </section>
+
 
 {% include footer.html %}
 </body>

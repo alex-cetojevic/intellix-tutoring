@@ -69,7 +69,7 @@
     $('.calc-more').hidden = !filled;
     if (!filled) {
       $('.gc-label').textContent = t.tGrade;
-      $('.gc-big').textContent = '?';
+      $('.gc-big').textContent = '';
       $('.gc-small').textContent = t.tEmpty;
       strip(0, 0);
       return;

@@ -1,0 +1,126 @@
+/* Home page only (/ and /it/). Tokens, header, buttons and footer come from styles.css. */
+
+.home { --band: clamp(88px, 11vw, 176px); --gap: clamp(40px, 7vw, 120px); }
+.home h2 { font-size: clamp(38px, 4.5vw, 70px); line-height: 1.06; letter-spacing: -0.028em; }
+.home h3 { font-size: clamp(22px, 1.8vw, 26px); line-height: 1.25; letter-spacing: -0.005em; }
+.home .sec-lead { max-width: 32em; line-height: 1.65; }
+.home section:not(.opening) { padding: var(--band) 0; }
+
+/* ── OPENING ── one wine page, the portrait running off its right and bottom edges */
+.opening { --edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); display: grid; grid-template-columns: minmax(0, 1fr) clamp(400px, 41vw, 760px); column-gap: clamp(40px, 6vw, 112px); min-height: min(1000px, calc(100svh - var(--header-h))); padding-left: var(--edge); color: #fff; background: var(--wine); }
+.opening-text { display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 6.5vw, 104px) 0 clamp(36px, 3.4vw, 56px); }
+.opening h1 { max-width: 11.5em; font-size: clamp(42px, 4.9vw, 82px); line-height: 1.03; }
+.opening .lead { margin-top: clamp(24px, 2.4vw, 36px); max-width: 31em; font-size: clamp(18px, 1.35vw, 20px); line-height: 1.6; color: #EDE1DA; }
+.opening .actions { margin-top: clamp(28px, 2.8vw, 44px); }
+.opening .btn-primary { min-height: 58px; padding: 0 32px; background: #fff; color: var(--ink); }
+.opening .btn-primary:hover { background: var(--brass); }
+.opening .link-quiet { color: #fff; text-decoration-color: var(--brass); }
+.opening .microcopy { margin-top: 18px; color: #CDB8AF; }
+.opening :focus-visible { outline-color: var(--brass); }
+.opening-photo { position: relative; margin: 0; overflow: hidden; background: var(--photo-placeholder); }
+.opening-photo picture { position: absolute; inset: 0; }
+.opening-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.opening-photo figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: no-preference) {
+  .opening-photo img { animation: settle 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes settle { from { transform: scale(1.04); } }
+}
+
+/* ── WORDS ── a page of letters: one voice large, two answering lower down */
+.words figure { margin: 0; }
+.words blockquote { margin: 0; font-family: var(--font-display); text-wrap: balance; }
+.words figcaption { margin-top: 20px; font-size: 16px; color: var(--muted); }
+.words .container { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.words-lead { grid-column: 1 / 11; }
+.words-lead blockquote { font-size: clamp(32px, 4.3vw, 68px); line-height: 1.1; font-weight: 300; letter-spacing: -0.025em; color: var(--accent-deep); text-indent: -0.33em; }
+.words-pair { grid-column: 5 / 13; margin-top: clamp(72px, 9vw, 144px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(40px, 5vw, 80px); }
+.words-pair blockquote { font-size: clamp(21px, 1.7vw, 26px); line-height: 1.38; text-wrap: pretty; text-indent: -0.33em; }
+.words .claim { grid-column: 5 / 13; margin-top: clamp(64px, 7vw, 112px); max-width: 36em; }
+.words .claim-text { font-family: var(--font-sans); font-size: 18px; line-height: 1.6; color: var(--ink); }
+.words .footnote::before { display: none; }
+
+/* ── DOCUMENTS ── the report and the marked worksheet, as sheets of paper */
+.doc-figure { margin: 0; min-width: 0; }
+.doc-figure figcaption { margin-top: 24px; max-width: 36em; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.doc { padding: clamp(28px, 4vw, 60px); background: #fff; }
+.doc-head { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--brass); font-size: 14px; color: var(--muted); }
+.doc-title { margin-top: 32px; font-family: var(--font-display); font-weight: 300; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.15; letter-spacing: -0.015em; }
+.doc-meta { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.doc dl { margin: 32px 0 0; }
+.doc dl > div { padding: 20px 0; border-top: 1px solid var(--border); }
+.doc dt { font-size: 15px; font-weight: 600; }
+.doc dd { margin: 6px 0 0; font-size: 16.5px; line-height: 1.6; color: var(--ink-soft); }
+.doc-sign { padding-top: 24px; border-top: 1px solid var(--border); font-family: var(--font-display); font-size: 20px; }
+
+/* ── ASSURANCE ── */
+.assure-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px var(--gap); align-items: start; }
+.assure .doc { background: var(--paper-tint); --border: var(--border-on-tint); }
+.assure-grid .doc-figure { position: sticky; top: calc(var(--header-h) + 40px); }
+.assure-notes { margin-top: clamp(40px, 5vw, 72px); display: grid; gap: 40px; }
+.assure-notes p { margin-top: 10px; max-width: 34em; color: var(--ink-soft); }
+
+/* ── SERVICES ── each programme is one line: its name, then the result */
+.method-head h2 { max-width: 14em; }
+.method-head .sec-lead { margin-top: 28px; font-size: 19px; }
+.svc { background: var(--paper-tint); --border: var(--border-on-tint); }
+.svc-list { list-style: none; margin: clamp(40px, 5vw, 72px) 0 48px; padding: 0; border-bottom: 1px solid var(--border); }
+.svc-list a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px var(--gap); align-items: baseline; padding: clamp(24px, 2.6vw, 38px) 0; border-top: 1px solid var(--border); color: var(--ink); text-decoration: none; }
+.svc-name { font-family: var(--font-display); font-weight: 300; font-size: clamp(30px, 3vw, 44px); line-height: 1.1; letter-spacing: -0.02em; color: var(--accent-deep); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 8px; transition: text-decoration-color 0.25s; }
+.svc-list a:hover .svc-name { text-decoration-color: var(--brass); }
+.svc-result { font-size: 18px; line-height: 1.5; color: var(--ink-soft); }
+
+/* ── ABOUT ── */
+.about { background: var(--wine); color: #fff; }
+.about .btn-secondary { border-color: rgba(255, 255, 255, 0.6); color: #fff; }
+.about .btn-secondary:hover { background: #fff; color: var(--ink); }
+.about :focus-visible { outline-color: var(--brass); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 40px var(--gap); align-items: start; }
+.about-lead + .btn { margin-top: 36px; }
+.about-lead { font-family: var(--font-display); font-size: clamp(21px, 1.75vw, 26px); line-height: 1.45; text-wrap: pretty; }
+
+/* ── CONTACT ── */
+.talk { background: var(--paper-tint); --hair: var(--border-on-tint); }
+.home .talk h2 { font-size: clamp(38px, 4.8vw, 70px); line-height: 1.04; }
+.talk .sec-lead { margin-top: 24px; }
+.talk .direct { margin-top: 40px; }
+
+@media (min-width: 981px) and (max-height: 780px) {
+  .opening h1 { font-size: clamp(40px, 4.3vw, 60px); }
+  .opening-text { padding-top: 40px; }
+  .opening .lead { font-size: 17px; }
+}
+@media (max-width: 980px) {
+  .opening { display: block; min-height: 0; padding: 0; }
+  .opening-text { padding: 32px var(--gutter) 36px; }
+  .opening-photo { aspect-ratio: 4 / 4.6; max-height: 760px; width: 100%; }
+  .words-lead, .words-pair, .words .claim { grid-column: 1 / -1; }
+  .assure-grid, .about-grid, .svc-list a { grid-template-columns: minmax(0, 1fr); }
+  .assure-grid .doc-figure { position: static; }
+}
+@media (max-width: 760px) {
+  .home { --band: 64px; }
+  .opening h1 { font-size: 40px; line-height: 1.06; }
+  .words blockquote { text-indent: 0; }
+  .opening .lead { margin-top: 20px; font-size: 17px; line-height: 1.6; }
+  .opening .actions { margin-top: 28px; }
+  .opening .actions .btn { width: 100%; }
+  .opening .actions .link-quiet { margin: 0 auto; }
+  .opening .microcopy { text-align: center; }
+  .words-pair { display: none; }
+  .opening-photo { aspect-ratio: 1; }
+  .opening-photo img { object-position: 50% 18%; transform-origin: 50% 20%; }
+  .method-head .sec-lead, .talk .sec-lead { margin-top: 16px; font-size: 17px; }
+  .svc-list { margin: 28px 0 32px; }
+  .svc-list a { padding: 18px 0; }
+  .svc-result { font-size: 16.5px; }
+  .assure-grid { gap: 40px; }
+  .doc { padding: 24px; }
+  .doc-title { margin-top: 22px; }
+  .doc dl { margin-top: 20px; }
+  .doc dl > div { padding: 14px 0; }
+  .doc dd { font-size: 15.5px; line-height: 1.5; }
+  .home .guide-cover { display: none; }
+  .talk .direct { display: none; }
+  .words .claim { margin-top: 44px; }
+  .assure-notes { gap: 28px; margin-top: 36px; }
+}

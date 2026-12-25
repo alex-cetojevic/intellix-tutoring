@@ -4,6 +4,7 @@
   Email and WhatsApp links are pre-filled (mail_book, wa_book from contact-urls.html, set in header.html).
   The banner is hidden until main.js finds that no choice has been stored.
 {%- endcomment -%}
+{%- if page.letter -%}{%- assign book = '#letter' -%}{%- elsif page.locale == 'it_IT' -%}{%- assign book = '/it/contact/' -%}{%- else -%}{%- assign book = '/contact/' -%}{%- endif -%}
 {%- if page.locale == 'it_IT' -%}
   {%- assign root = '/it/' -%}
   {%- assign t_services = 'Servizi' -%}
@@ -77,7 +78,7 @@
 </footer>
 {% if show_bar %}
 <div class="sticky-bar" id="ctaBar">
-  <a href="{{ root }}contact/" class="btn btn-primary">{{ t_cta }}</a>
+  <a href="{{ book }}" class="btn btn-primary">{{ t_cta }}</a>
   <a href="{{ wa_book }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">WhatsApp</a>
 </div>
 {% endif %}

@@ -1,4 +1,4 @@
-"""Rebuild the three cut-down font files in fonts/ from the originals in tools/font-sources/.
+"""Rebuild the two cut-down math font files in fonts/ from the originals in tools/font-sources/.
 
 They hold only the characters the site uses, so phones download less before the first paint.
 Run this after adding a formula with a new symbol, or text with a new accented letter
@@ -25,7 +25,6 @@ MATH_CLASSES = {'math', 'marking-work', 'worksheet-math'}
 VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 # Always kept, so a new formula with a new letter or digit still shows in the math font
 ASCII = {chr(c) for c in range(0x20, 0x7F)}
-CROATIAN = set('ČčĆćĐđŠšŽž')
 
 
 class TextCollector(html.parser.HTMLParser):
@@ -85,8 +84,6 @@ def main():
     for style in ('normal', 'italic'):
         build(f'stix-two-text-latin-wght-{style}.woff2', f'stix-two-text-latin-subset-wght-{style}.woff2',
               ASCII | math_text, report_missing=True)
-    build('libre-franklin-latin-ext-wght-normal.woff2', 'libre-franklin-latin-ext-subset-wght-normal.woff2',
-          all_text | CROATIAN)
 
 
 if __name__ == '__main__':

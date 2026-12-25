@@ -1,0 +1,42 @@
+{%- comment -%}
+  The free guide for parents: a band with the cover and an email box. Needs guide.js (front matter
+  "guide: true"). The email goes to the same Formspree inbox as the Bocconi drill. The PDFs and covers are
+  built by tools/parents-guide/build.py.
+{%- endcomment -%}
+{%- if page.locale == 'it_IT' -%}
+<section class="guide-band" id="guide" aria-labelledby="guide-title" lang="it">
+  <div class="container guide-grid">
+    <img class="guide-cover" src="/guides/matematica-ib-per-genitori.webp" alt="Copertina della guida La matematica IB per i genitori" width="560" height="791" loading="lazy" decoding="async">
+    <div>
+      <h2 id="guide-title">La matematica IB per i genitori.</h2>
+      <p class="sec-lead">Una guida gratuita di 8 pagine: le date che contano, come scegliere tra HL e SL e cosa controllare nell&rsquo;IA.</p>
+      <form class="guide-form" action="https://formspree.io/f/mredwgkk" method="POST" data-file="/guides/matematica-ib-per-genitori.pdf" data-subject="Guida per i genitori: richiesta" data-busy="Un momento" data-invalid="Scrivi un indirizzo email valido, per esempio nome@esempio.it." data-done="Grazie. Ecco la tua guida." data-open="Apri la guida (PDF)" data-fail="La tua email non mi è arrivata, ma la guida è qui sotto. Se vuoi una risposta, scrivi a alex@intellixtutoring.com.">
+        <label for="guideEmail">La tua email</label>
+        <div class="guide-row">
+          <input class="input" id="guideEmail" type="email" name="email" autocomplete="email" placeholder="tu@esempio.it" required>
+          <button type="submit" class="btn btn-primary">Ricevi la guida</button>
+        </div>
+        <p class="form-note">La guida si apre subito. Potrei scriverti una volta, di persona, per sapere se hai domande. Niente newsletter. <a href="/it/informativa-privacy/">Informativa privacy</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+{%- else -%}
+<section class="guide-band" id="guide" aria-labelledby="guide-title">
+  <div class="container guide-grid">
+    <img class="guide-cover" src="/guides/ib-maths-for-parents.webp" alt="Cover of the guide IB Maths for Parents" width="560" height="791" loading="lazy" decoding="async">
+    <div>
+      <h2 id="guide-title">IB Maths, for parents.</h2>
+      <p class="sec-lead">A free 8-page guide: the dates that matter, how to choose between HL and SL, and what to check in the IA.</p>
+      <form class="guide-form" action="https://formspree.io/f/mredwgkk" method="POST" data-file="/guides/ib-maths-for-parents.pdf" data-subject="Parents' guide: request" data-busy="One moment" data-invalid="Please enter a valid email address, like name@example.com." data-done="Thank you. Here is your guide." data-open="Open the guide (PDF)" data-fail="Your email didn't reach me, but the guide is below. If you'd like a reply, write to alex@intellixtutoring.com.">
+        <label for="guideEmail">Your email</label>
+        <div class="guide-row">
+          <input class="input" id="guideEmail" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          <button type="submit" class="btn btn-primary">Get the guide</button>
+        </div>
+        <p class="form-note">The guide opens straight away. I may write to you once, personally, to ask if you have questions. No newsletter. <a href="/privacy/">Privacy notice</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+{%- endif -%}

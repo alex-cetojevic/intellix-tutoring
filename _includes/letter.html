@@ -1,0 +1,39 @@
+{%- comment -%}
+  The contact letter: home and contact pages, both languages (page.locale). Needs letter.js, which
+  the front matter line "letter: true" loads. The buttons keep the standard pre-filled links, so they
+  work without the script. What a visitor types never goes into a link on the page: main.js reports link
+  targets to Google Analytics, so letter.js builds the message only when a button is pressed.
+{%- endcomment -%}
+{%- if page.locale == 'it_IT' -%}
+<form class="letter" id="letter" aria-label="Scrivi ad Alex" data-hello="Buongiorno Alex," data-ask="Vorrei prenotare la call gratuita di 20 minuti." data-bye="Cordiali saluti," data-ref="Inviato da intellixtutoring.com{{ page.url }}" data-title="Chiamata conoscitiva gratuita">
+  <p class="letter-hello">Buongiorno Alex,</p>
+  <label class="letter-row"><span>Cerco un aiuto per</span><input name="subject" autocomplete="off" maxlength="80" placeholder="IB Maths AA HL"></label>
+  <label class="letter-row"><span>Scuola e anno</span><input name="school" autocomplete="off" maxlength="80"></label>
+  <label class="letter-row"><span>Cosa mi preoccupa di più</span><textarea name="worry" rows="2" maxlength="400"></textarea></label>
+  <p class="letter-ask">Vorrei prenotare la call gratuita di 20 minuti.</p>
+  <label class="letter-row"><span>Cordiali saluti,</span><input name="name" autocomplete="name" maxlength="80" placeholder="Il tuo nome"></label>
+  <div class="letter-send">
+    <a href="{{ wa_book }}" class="btn btn-primary" data-send="wa" target="_blank" rel="noopener noreferrer">Invia su WhatsApp</a>
+    <a href="{{ mail_book }}" class="btn btn-secondary" data-send="mail">Invia per email</a>
+  </div>
+  <p class="form-note">Compila solo quello che vuoi. Il messaggio si apre nella tua app, pronto da inviare. Rispondo entro 24 ore.</p>
+  <p class="form-note">Non si apre nulla? Scrivi a <strong>alex@intellixtutoring.com</strong> <button type="button" class="copy-email" data-copy="alex@intellixtutoring.com" data-done="Copiato">Copia</button></p>
+  <p class="form-note">Se lo studente ha meno di 18 anni, dovrebbe scrivermi un genitore o tutore, oppure essere in copia. <a href="/it/informativa-privacy/">Informativa privacy</a></p>
+</form>
+{%- else -%}
+<form class="letter" id="letter" aria-label="Write to Alex" data-hello="Hello Alex," data-ask="I would like to book the free 20-minute call." data-bye="Kind regards," data-ref="Sent from intellixtutoring.com{{ page.url }}" data-title="Free intro call">
+  <p class="letter-hello">Hello Alex,</p>
+  <label class="letter-row"><span>I’m looking for help with</span><input name="subject" autocomplete="off" maxlength="80" placeholder="IB Maths AA HL"></label>
+  <label class="letter-row"><span>School and year</span><input name="school" autocomplete="off" maxlength="80"></label>
+  <label class="letter-row"><span>What worries me most</span><textarea name="worry" rows="2" maxlength="400"></textarea></label>
+  <p class="letter-ask">I would like to book the free 20-minute call.</p>
+  <label class="letter-row"><span>Kind regards,</span><input name="name" autocomplete="name" maxlength="80" placeholder="Your name"></label>
+  <div class="letter-send">
+    <a href="{{ wa_book }}" class="btn btn-primary" data-send="wa" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+    <a href="{{ mail_book }}" class="btn btn-secondary" data-send="mail">Send by email</a>
+  </div>
+  <p class="form-note">Fill in only what you like. The message opens in your own app, ready to send. I reply within 24 hours.</p>
+  <p class="form-note">Nothing opens? Write to <strong>alex@intellixtutoring.com</strong> <button type="button" class="copy-email" data-copy="alex@intellixtutoring.com" data-done="Copied">Copy</button></p>
+  <p class="form-note">If the student is under 18, a parent or guardian should write or be copied in. <a href="/privacy/">Privacy notice</a></p>
+</form>
+{%- endif -%}

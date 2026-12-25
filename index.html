@@ -6,7 +6,10 @@ og_type: 'website'
 locale: 'en_GB'
 hreflang_en: 'https://intellixtutoring.com/'
 hreflang_it: 'https://intellixtutoring.com/it/'
-preload: '<link rel="preload" as="image" href="/alex-800.webp" imagesrcset="/alex-400.webp 400w, /alex-800.webp 800w, /alex-1200.webp 1200w" imagesizes="(max-width: 600px) 100vw, 420px" type="image/webp" />'
+preload: '<link rel="preload" as="image" href="/alex-800.webp" imagesrcset="/alex-400.webp 400w, /alex-800.webp 800w, /alex-1200.webp 1200w" imagesizes="(max-width: 980px) 100vw, 41vw" type="image/webp" />'
+home: true
+letter: true
+guide: true
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -149,253 +152,122 @@ if (/\/index(\.html)?$/.test(location.pathname)) location.replace(location.pathn
 }
 </script>
 </head>
-<body>
+<body class="home">
 {% include header.html %}
 
-<section class="hero" aria-labelledby="hero-title">
-  <div class="container hero-grid">
-    <div class="hero-main">
-      <p class="eyebrow">IB Maths &amp; Physics &middot; SAT &middot; Bocconi &middot; Online</p>
-      <h1 id="hero-title">IB Maths &amp; Physics online, taught by someone who scored <span class="pen pen--underline">43/45.{% include pen.html v="underline" %}</span></h1>
-      <p class="lead dropcap">One-to-one tutoring in IB Maths and Physics, SAT Math and Bocconi test preparation. Your child works with a maths graduate who sat the same exams, and you get an honest view of their progress the whole way through. Lessons in English, Italian or Croatian.</p>
-      <div class="actions">
-        <a href="/contact/" class="btn btn-primary">Book a free 20-minute call</a>
-        <a href="/services/" class="link-quiet">See services</a>
-      </div>
-      <p class="microcopy">No commitment. If I'm not the right fit, I'll tell you.</p>
-
-      <div class="claim">
-        <p class="claim-text">+2 average IB grade lift, and 80% of students hit their target grade or above.<sup><a href="#fn1" aria-label="Footnote 1">1</a></sup></p>
-        <div class="footnote" id="fn1">
-          <p><span class="footnote-n">1</span><span>Based on 20+ students who completed a full lesson package. Individual results vary.</span></p>
-        </div>
-      </div>
+<section class="opening" aria-labelledby="hero-title">
+  <div class="opening-text">
+    <h1 id="hero-title">IB Maths &amp; Physics online, taught by someone who scored 43/45.</h1>
+    <p class="lead">Private lessons in IB Maths and Physics, SAT Math and the Bocconi test, with a maths graduate who sat the same exams.</p>
+    <div class="actions">
+      <a href="#letter" class="btn btn-primary">Book a free 20-minute call</a>
+      <a href="{{ wa_book }}" class="link-quiet" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>
     </div>
-
-    <div class="hero-aside">
-      <figure class="hero-photo">
-        <picture>
-          <source type="image/webp" srcset="/alex-400.webp 400w, /alex-800.webp 800w, /alex-1200.webp 1200w" sizes="(max-width: 600px) 100vw, 420px" />
-          <source type="image/jpeg" srcset="/alex-400.jpg 400w, /alex-800.jpg 800w, /alex-1200.jpg 1200w" sizes="(max-width: 600px) 100vw, 420px" />
-          <img src="/alex-800.jpg" alt="Alex Ćetojević, IB Math Tutor" width="460" height="400" loading="eager" fetchpriority="high" decoding="async" />
-        </picture>
-      </figure>
-      <div class="numeral-module numeral-module--home">
-        <div class="numeral-score">
-          <p class="numeral-score-figure"><span class="big">43</span><span class="of">/45</span></p>
-          <p class="numeral-caption">IB Diploma points &middot; Alex Ćetojević</p>
-        </div>
-        <dl class="leaders">
-          <div><dt>Mathematics AA HL</dt><dd>7</dd></div>
-          <div><dt>Physics HL</dt><dd>7</dd></div>
-          <div><dt>Extended Essay, Mathematics</dt><dd>A</dd></div>
-          <div><dt>BSc Mathematics, Trieste &middot; GPA</dt><dd>29.3/30</dd></div>
-        </dl>
-      </div>
-    </div>
+    <p class="microcopy">I reply within 24 hours. No commitment. If I’m not the right fit, I’ll tell you.</p>
   </div>
+  <figure class="opening-photo">
+    <picture>
+      <source type="image/webp" srcset="/alex-400.webp 400w, /alex-800.webp 800w, /alex-1200.webp 1200w" sizes="(max-width: 980px) 100vw, 41vw" />
+      <source type="image/jpeg" srcset="/alex-400.jpg 400w, /alex-800.jpg 800w, /alex-1200.jpg 1200w" sizes="(max-width: 980px) 100vw, 41vw" />
+      <img src="/alex-800.jpg" alt="Alex Ćetojević at his graduation, holding his mathematics thesis" width="1200" height="1435" loading="eager" fetchpriority="high" decoding="async" />
+    </picture>
+    <figcaption>Alex Ćetojević on graduation day, University of Trieste</figcaption>
+  </figure>
 </section>
 
-<section class="section section--rule" aria-labelledby="expect-title">
-  <div class="container split">
-    <div class="split-head">
-      <p class="eyebrow">For parents</p>
-      <h2 id="expect-title">What to expect, before you commit to anything.</h2>
-    </div>
-    <div class="split-body notes-grid">
-      <div class="note">
-        <h3>A free 20-minute call first</h3>
-        <p>We talk through where your child is now, what they're aiming for, and whether I'm the right fit. No commitment and no pressure. And if I'm not what they need, I'll tell you.</p>
-      </div>
-      <div class="note">
-        <h3>A written report every 4 weeks</h3>
-        <p>What's improving, what still needs work, and the plan. We also talk after the first 2 weeks and at the end of every block, and you can message me in between.</p>
-      </div>
-      <div class="note">
-        <h3>English, Italian or Croatian</h3>
-        <p>I'm fluent in all three. If your child grasps a concept more easily in their first language, we can run the whole lesson that way, whichever helps them learn best.</p>
-      </div>
-      <div class="note">
-        <h3>Online, with notes after every session</h3>
-        <p>Lessons run on Google Meet with a shared whiteboard, so problems are worked through live. Session notes are shared afterwards, so nothing gets lost.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="testimonials" class="section section--gold" aria-labelledby="proof-title">
+<section id="testimonials" class="words" aria-labelledby="proof-title">
   <div class="container">
-    <h2 id="proof-title" class="proof-title">From students and parents</h2>
-    <div class="proof-grid">
-      <figure class="quote quote--lg">
-        <blockquote>&ldquo;Alex helped me go from a 3 in IB Maths AA HL to <span class="pen pen--underline">a confident 6{% include pen.html v="underline" %}</span> by finals. The way he explains things finally clicked.&rdquo;</blockquote>
-        <figcaption>Carlo &middot; IB Maths AA HL student</figcaption>
-      </figure>
-      <div class="quote-stack">
-        <figure class="quote">
-          <blockquote>&ldquo;Alex explains with patience I haven't found anywhere else. My son no longer panics before maths tests.&rdquo;</blockquote>
-          <figcaption>Cristiana &middot; Parent of a DP2 student</figcaption>
-        </figure>
-        <figure class="quote">
-          <blockquote>&ldquo;SAT math score went up by 120 points. Every lesson is focused, efficient and structured. No wasted time.&rdquo;</blockquote>
-          <figcaption>Jacopo &middot; SAT Math student</figcaption>
-        </figure>
-      </div>
+    <h2 id="proof-title" class="sr-only">From students and parents</h2>
+    <figure class="words-lead">
+      <blockquote>&ldquo;Alex explains with patience I haven’t found anywhere else. My son no longer panics before maths tests.&rdquo;</blockquote>
+      <figcaption>Cristiana &middot; Parent of a DP2 student</figcaption>
+    </figure>
+    <div class="words-pair">
+      <figure><blockquote>&ldquo;Alex helped me go from a 3 in IB Maths AA HL to a confident 6 by finals. The way he explains things finally clicked.&rdquo;</blockquote><figcaption>Carlo &middot; IB Maths AA HL student</figcaption></figure>
+      <figure><blockquote>&ldquo;SAT math score went up by 120 points. Every lesson is focused, efficient and structured. No wasted time.&rdquo;</blockquote><figcaption>Jacopo &middot; SAT Math student</figcaption></figure>
+    </div>
+    <div class="claim">
+      <p class="claim-text">+2 average IB grade lift, and 80% of students hit their target grade or above.<sup><a href="#fn1" aria-label="Footnote 1">1</a></sup></p>
+      <div class="footnote" id="fn1"><p><span class="footnote-n">1</span><span>Based on 20+ students who completed a full lesson package. Individual results vary.</span></p></div>
     </div>
   </div>
 </section>
 
-<section class="section section--roomy" aria-labelledby="cycle-title">
-  <div class="container cycle">
-    <div class="cycle-main">
-      <h2 id="cycle-title">The lesson is just the beginning.</h2>
-      <p class="sec-lead">Most tutors show up, explain something, and leave. At Intellix, each session is one part of a continuous cycle, so students keep improving between lessons, not just during them.</p>
-      <ol class="steps">
-        <li>
-          <span class="step-n" aria-hidden="true">1</span>
-          <div>
-            <h3>The lesson</h3>
-            <p>We work through the topic together, building understanding from first principles, not shortcuts. Every session ends with clarity on what to practise next.</p>
-          </div>
-        </li>
-        <li>
-          <span class="step-n" aria-hidden="true">2</span>
-          <div>
-            <h3>The worksheet</h3>
-            <p>I prepare a custom set of practice problems, targeted at exactly what was covered. The student works through them independently, applying what they've just learned.</p>
-          </div>
-        </li>
-        <li>
-          <span class="step-n" aria-hidden="true">3</span>
-          <div>
-            <h3>The feedback</h3>
-            <p>I review every answer. Misconceptions get corrected before the next session, gaps get flagged early, and nothing slips through unnoticed. Progress compounds.</p>
-          </div>
-        </li>
-      </ol>
+<section id="services-teaser" class="svc" aria-labelledby="services-title">
+  <div class="container">
+    <div class="method-head">
+      <h2 id="services-title">Start with the result you want.</h2>
+      <p class="sec-lead">Each programme is built backwards from one goal, for one student at a time.</p>
     </div>
-    <figure class="figure worksheet">
-      <div class="figure-frame">
-        <div class="figure-head"><span>Worksheet &middot; Differentiation</span><span>Question 3</span></div>
-        <p class="worksheet-question">Differentiate <span class="math"><i>f</i>(<i>x</i>) = sin(2<i>x</i>)</span>.</p>
-        <div class="worksheet-answer">
-          <p class="worksheet-math"><i>f</i>&thinsp;&prime;(<i>x</i>) = <span class="pen pen--circle-wide">cos(2<i>x</i>){% include pen.html v="circle-wide" %}</span></p>
-          <span class="marking-note">chain rule missing</span>
+    <ul class="svc-list">
+      <li><a href="/services/#final-year"><span class="svc-name">The Final Year</span><span class="svc-result">The grade the university offer asks for.</span></a></li>
+      <li><a href="/services/#first-year"><span class="svc-name">The First Year</span><span class="svc-result">The right course, the right level, and grades that hold.</span></a></li>
+      <li><a href="/sat-math-tutor/"><span class="svc-name">SAT Math 700+</span><span class="svc-result">A Math score that makes the application stronger.</span></a></li>
+      <li><a href="/bocconi-test-prep/"><span class="svc-name">Bocconi Admission</span><span class="svc-result">The score that puts Bocconi within reach.</span></a></li>
+    </ul>
+    <a href="/services/" class="btn btn-secondary">See the programmes</a>
+  </div>
+</section>
+
+<section class="assure" aria-labelledby="expect-title">
+  <div class="container assure-grid">
+    <div>
+      <h2 id="expect-title">You’ll always know how it’s going.</h2>
+      <div class="assure-notes">
+        <div>
+          <h3>First, a free 20-minute call</h3>
+          <p>Where your child is now, the result you want, and whether I’m the right person to help.</p>
         </div>
-        <div class="worksheet-fix">
-          <p>Differentiate the inside too: the 2 in sin(2<i>x</i>) comes out in front.</p>
-          <p class="worksheet-math"><i>f</i>&thinsp;&prime;(<i>x</i>) = <strong>2</strong> cos(2<i>x</i>)</p>
+        <div>
+          <h3>Practice after every lesson</h3>
+          <p>A worksheet made for your child, marked before we meet again.</p>
         </div>
-        <p class="worksheet-trap"><strong>Added to your personal traps</strong><span>derivative of sin(2<i>x</i>) is 2cos(2<i>x</i>)</span></p>
+        <div>
+          <h3>A written report every 4 weeks</h3>
+          <p>What’s improving, what still needs work, and the plan.</p>
+        </div>
       </div>
-      <figcaption>Step 3 in practice: slips are corrected before the next lesson, and recurring ones go on the student's list of personal traps.</figcaption>
+    </div>
+    <figure class="doc-figure">
+      <div class="doc">
+        <p class="doc-head"><span>Intellix Tutoring</span><span>Example</span></p>
+        <p class="doc-title">Parent report</p>
+        <p class="doc-meta">IB Maths AA HL &middot; Weeks 5 to 8</p>
+        <dl>
+          <div><dt>What’s improving</dt><dd>Differentiation. The chain rule is now reliable, including in exam questions.</dd></div>
+          <div><dt>What still needs work</dt><dd>Probability. The method is right, but the question is often read too quickly.</dd></div>
+          <div><dt>The plan</dt><dd>Two lessons on conditional probability, then a full Paper 1 under exam time.</dd></div>
+        </dl>
+        <p class="doc-sign">Alex Ćetojević</p>
+      </div>
+      <figcaption>An example of the report you receive every 4 weeks. The details are invented.</figcaption>
     </figure>
   </div>
 </section>
 
-<section id="services-teaser" class="section section--tint" aria-labelledby="services-title">
-  <div class="container">
-    <div class="cards-head">
-      <div>
-        <h2 id="services-title">Every service built around you.</h2>
-        <p class="sec-lead">Specialised tutoring for IB, SAT, Bocconi and university-level mathematics, structured around each student's goals and exam schedule.</p>
-      </div>
-      <a href="/services/" class="btn btn-secondary">See services</a>
-    </div>
-    <div class="cards">
-      <article class="card">
-        <p class="card-label">IB &middot; SL &amp; HL</p>
-        <h3>IB Mathematics &amp; Physics</h3>
-        <p>Structured support for IB Maths AA and AI (SL &amp; HL) and IB Physics. Syllabus mastery, past papers, and real understanding built from the ground up.</p>
-        <div class="card-links">
-          <a href="/ib-maths-tutor/" class="link-arrow">IB Maths in detail &rarr;</a>
-          <a href="/ib-physics-tutor/" class="link-arrow">IB Physics in detail &rarr;</a>
-        </div>
-      </article>
-      <article class="card">
-        <p class="card-label">SAT &middot; Bocconi</p>
-        <h3>SAT &amp; Bocconi test prep</h3>
-        <p>Targeted preparation for the SAT Math section and Bocconi's admissions assessment. High-yield topics, timing strategies, and exam-style practice.</p>
-        <div class="card-links">
-          <a href="/sat-math-tutor/" class="link-arrow">SAT Math in detail &rarr;</a>
-          <a href="/bocconi-test-prep/" class="link-arrow">Full Bocconi test guide &rarr;</a>
-        </div>
-      </article>
-      <article class="card">
-        <p class="card-label">Summer &middot; DP1</p>
-        <h3>Year 2 Ready</h3>
-        <p>A 6-week summer course for DP1 students: 12 lessons that close the first year's gaps before DP2 begins.</p>
-        <div class="card-links">
-          <a href="/services/" class="link-arrow">See all services&nbsp;&rarr;</a>
-        </div>
-      </article>
+<section id="about-preview" class="about" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <h2 id="about-title">Tutored by someone who’s been there.</h2>
+    <div>
+      <p class="about-lead">I’m a maths graduate and former IB student. I scored 43/45, with a 7 in Maths AA HL and a 7 in Physics HL, so I know exactly what your child is facing. I teach in English, Italian or Croatian.</p>
+      <a href="/about/" class="btn btn-secondary">Read more about Alex</a>
     </div>
   </div>
 </section>
 
-<section id="about-preview" class="section section--roomy" aria-labelledby="about-title">
-  <div class="container split">
-    <div class="split-head">
-      <p class="eyebrow">About Alex</p>
-      <h2 id="about-title">Tutored by someone who's been there.</h2>
-    </div>
-    <div class="split-body">
-      <p class="sec-lead">I'm a maths graduate and former IB student who graduated with a 43/45, including a 7 in Mathematics AA HL, a 7 in Physics HL, and an A in my Mathematics Extended Essay. That experience isn't just a credential. It means I understand exactly what IB students face, and I know how to help them navigate it strategically and confidently.</p>
-      <ul class="ticks">
-        <li>BSc in Mathematics with a very high GPA (29.3/30) from the University of Trieste.</li>
-        <li>1000+ hours tutoring IB, SAT, and university-level maths and physics across <a href="/ib-tutor/">international schools in Europe</a>.</li>
-        <li>Former youth national team beach volleyball athlete, bringing discipline and a growth mindset to every session.</li>
-        <li>Teaching style: calm, structured, clarity-driven. Students understand concepts deeply, not just memorise methods.</li>
-      </ul>
-      <p class="more-link"><a href="/about/" class="link-arrow link-arrow--lg">Read more about Alex &rarr;</a></p>
-    </div>
-  </div>
-</section>
+{% include guide.html %}
 
-<section class="section section--rule" aria-labelledby="how-title">
-  <div class="container split">
-    <div class="split-head">
-      <h2 id="how-title">How it works, in plain terms.</h2>
-      <p class="sec-lead">The things parents usually have to ask about, answered here, so you don't have to.</p>
-    </div>
-    <dl class="rows split-body">
-      <div class="row"><dt>Lesson length</dt><dd>60 minutes, one to one, on Google Meet with a shared whiteboard.</dd></div>
-      <div class="row"><dt>Rhythm</dt><dd>Two lessons a week: enough to keep momentum, with time to practise in between. Up to four a week before a mock.</dd></div>
-      <div class="row"><dt>Rescheduling</dt><dd>Free with at least 24 hours' notice. Later than that, the lesson counts as used. If I cancel a lesson, it is always made up.</dd></div>
-      <div class="row"><dt>Between lessons</dt><dd>Every block includes short questions over WhatsApp, answered within one working day, so students don't stay stuck.</dd></div>
-      <div class="row"><dt>If progress stalls</dt><dd>I change the approach, and I tell you. I'd rather have an honest conversation than keep doing something that isn't working.</dd></div>
-      <div class="row"><dt>Fees</dt><dd>One fixed fee for each block, never by the hour. Every service begins with a paid 2-week start, which counts towards the fee. I share the fees on the free 20-minute call.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section id="contact" class="section section--tint section--roomy" aria-labelledby="contact-title">
-  <div class="container contact">
-    <div class="contact-info">
-      <h2 id="contact-title">Let's talk about your student.</h2>
-      <p class="sec-lead">Share a bit about the student's situation and goals, and I'll respond with suggested next steps and available times for a free 20-minute call. I work with a small number of families each semester, so places are limited.</p>
+<section id="contact" class="talk" aria-labelledby="contact-title">
+  <div class="container write">
+    <div>
+      <h2 id="contact-title">Let’s talk about your child.</h2>
+      <p class="sec-lead">Tell me a little about your child, and I’ll reply within 24 hours. I work with a small number of families each semester, so places are limited.</p>
       <dl class="direct">
         <div><dt>Email</dt><dd><a href="{{ mail_book }}">alex@intellixtutoring.com</a></dd></div>
         <div><dt>WhatsApp</dt><dd><a href="{{ wa_book }}" target="_blank" rel="noopener noreferrer">+385 95 352 1299</a></dd></div>
       </dl>
     </div>
-
-    <div class="form-card email-card">
-      <h3 class="email-card-title">Write me an email</h3>
-      <p class="email-card-lead">Tell me a little about the student. These help me reply with the right plan:</p>
-      <ul class="email-card-list">
-        <li>Subject and level, for example IB Maths AA HL</li>
-        <li>School and year</li>
-        <li>The next test or deadline</li>
-        <li>What isn't working right now</li>
-      </ul>
-      <div class="email-card-actions">
-        <a href="{{ mail_book }}" class="btn btn-primary">Send me an email</a>
-        <a href="{{ wa_book }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
-      </div>
-      <p class="form-note">Button not opening anything? Write to <strong>alex@intellixtutoring.com</strong> <button type="button" class="copy-email" data-copy="alex@intellixtutoring.com" data-done="Copied">Copy</button></p>
-      <p class="form-note">I reply within 24 hours with suggested times for the call. If the student is under 18, a parent or guardian should write or be copied in. <a href="/privacy/">Privacy notice</a></p>
-    </div>
+    {% include letter.html %}
   </div>
 </section>
 

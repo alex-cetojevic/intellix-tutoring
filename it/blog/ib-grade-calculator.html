@@ -6,12 +6,13 @@ og_type: 'article'
 locale: 'it_IT'
 hreflang_en: 'https://intellixtutoring.com/blog/ib-grade-calculator/'
 hreflang_it: 'https://intellixtutoring.com/it/blog/ib-grade-calculator/'
+guide: true
 ---
 <!DOCTYPE html>
 <html lang="it">
 <head>
 {% include head.html %}
-<script src="/grade-calculator.js" defer></script>
+<script src="/grade-calculator.js?v={{ site.time | date: '%s' }}" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -461,6 +462,8 @@ hreflang_it: 'https://intellixtutoring.com/it/blog/ib-grade-calculator/'
   </div>
 </section>
 
+{% include guide.html %}
+
 <section class="section section--tint" aria-labelledby="next-title">
   <div class="container">
     <div class="article-wrap">
@@ -469,17 +472,17 @@ hreflang_it: 'https://intellixtutoring.com/it/blog/ib-grade-calculator/'
         <li>
           <h3>Tutoring di Matematica IB</h3>
           <p>AA e AI a SL e HL, in parallelo a ciò che la scuola sta trattando questa settimana.</p>
-          <a href="/it/ripetizioni-matematica-ib/" class="link-arrow">La Matematica IB in dettaglio &rarr;</a>
+          <a href="/it/ripetizioni-matematica-ib/" class="link-arrow">La Matematica IB in dettaglio</a>
         </li>
         <li>
           <h3>Tutoring di Fisica IB</h3>
-          <p>Insegnamento per concetti sui cinque temi, strategia d'esame e supporto per la Scientific Investigation.</p>
-          <a href="/it/ib-physics-tutor/" class="link-arrow">La Fisica IB in dettaglio &rarr;</a>
+          <p>Insegnamento per concetti sui cinque temi, strategia d’esame e supporto per la Scientific Investigation.</p>
+          <a href="/it/ib-physics-tutor/" class="link-arrow">La Fisica IB in dettaglio</a>
         </li>
         <li>
           <h3>Scuole internazionali di Milano</h3>
           <p>Guide scuola per scuola alla matematica e fisica IB nelle scuole internazionali di Milano.</p>
-          <a href="/it/ib-tutor/milano/" class="link-arrow">Vedi le guide di Milano &rarr;</a>
+          <a href="/it/ib-tutor/milano/" class="link-arrow">Vedi le guide di Milano</a>
         </li>
       </ul>
     </div>
