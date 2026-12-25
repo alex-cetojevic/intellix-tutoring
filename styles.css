@@ -777,6 +777,54 @@ body.drill-running .site-footer { padding-bottom: 104px; }
   .drill-actions .btn, .drill-mail-row .btn { width: 100%; }
 }
 
+/* ── FULL BOCCONI SIMULATION ── the drill styles plus shared texts, data and one screen at a time */
+.sim-screen { margin-bottom: 44px; padding-top: 18px; border-top: var(--rule-ink); }
+.sim-screen:focus { outline: none; }
+.article-body .sim-head { margin: 0 0 20px; font-size: 14px; font-weight: 600; color: var(--accent-deep); }
+.article-body .sim-screen .drill-list { margin-bottom: 0; }
+.article-body .sim-screen .drill-q { margin-bottom: 36px; }
+.article-body .sim-screen .drill-list:last-child .drill-q:last-child { margin-bottom: 0; }
+.article-body .sim-sols .drill-sol { margin-bottom: 26px; }
+.article-body .sim-text { margin: 0 0 26px; padding: 22px 26px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); color: var(--ink); }
+.article-body .sim-text > p { font-size: 16px; }
+.article-body .sim-text > :last-child { margin-bottom: 0; }
+.article-body .sim-ask { margin: 0 0 14px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.article-body .sim-stmts { margin: 0 0 14px; padding-left: 30px; list-style: upper-roman; }
+.article-body .sim-stmts li { margin-bottom: 6px; padding-left: 4px; color: var(--ink); }
+.article-body .sim-table { margin: 0 0 16px; }
+.article-body .sim-table td, .article-body .sim-table thead th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.article-body .sim-table--small { width: auto; min-width: min(280px, 100%); }
+.sim-text .sim-table { border: 0; }
+.sim-text .sim-table tr > :first-child { padding-left: 0; }
+.sim-text .sim-table tr > :last-child { padding-right: 0; }
+.sim-chart { margin: 0; }
+.sim-chart figcaption { margin-bottom: 14px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.article-body .sim-chart ul { margin: 0; padding: 0; list-style: none; }
+.article-body .sim-chart li { display: grid; grid-template-columns: 108px 1fr 44px; align-items: center; gap: 12px; margin: 0; padding: 5px 0; font-size: 15px; color: var(--ink); }
+.sim-bar { height: 22px; }
+.sim-bar i { display: block; height: 100%; background: var(--ink); }
+.sim-chart b { text-align: right; font-variant-numeric: tabular-nums; }
+.article-body .sim-sols { padding-left: 0; list-style: none; }
+.article-body .sim-areas { margin-bottom: 26px; }
+.article-body .sim-areas :is(th, td):nth-child(2) { padding-right: 26px; }
+.drill-end .sim-quit { margin-left: 18px; padding: 12px 4px; border: 0; background: none; font: inherit; font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.drill-end .sim-quit:hover { color: var(--ink); }
+/* during the test only the open screen is on the page */
+.sim-running .article-hero, .sim-running .article-section ~ .section, .sim-running .site-footer, .sim-running .drill-live > :not(.sim-screens):not(.drill-end) { display: none; }
+.sim-running .article-section { padding-top: 36px; }
+.sim-running .sim-screen { margin-bottom: 28px; }
+@media (max-width: 760px) {
+  .article-body .sim-text { padding: 18px 18px 20px; }
+  .article-body .sim-chart li { grid-template-columns: 96px 1fr 36px; gap: 8px; font-size: 14px; }
+  .sim-text .sim-table, .article-body .sim-table--small { font-size: 14px; }
+  .article-body .sim-table--small :is(th, td) { padding-left: 10px; padding-right: 10px; }
+  .sim-running .drill-answered { display: none; }
+}
+@media (max-width: 356px) {
+  .article-body .sim-areas { font-size: 13px; }
+  .article-body .sim-areas :is(th, td):nth-child(n) { padding-left: 6px; padding-right: 8px; }
+}
+
 /* ── CALCULATORS ── one mark sheet for the IA and IB grade calculators: choices and
    marks on paper, the result on an ink panel beside them. Each script only fills the text. */
 .ia-calc { margin: 32px 0 40px; background: var(--surface); border: 1px solid var(--border); border-top: var(--rule-double); }
