@@ -1,8 +1,11 @@
-// Interactive mode for the Bocconi maths drill.
+// Interactive mode for the Bocconi maths drill and the full Bocconi simulation.
 // The page works without this file: questions, answer key and worked solutions are all in
 // the HTML. This adds a 75-minute timer, clickable answers and scoring by the Bocconi rule
 // (+1 correct, 0 blank, -0.2 wrong). The key, topics and score bands are read from the page,
 // so the script holds no question data and serves the English and Italian pages alike.
+// The full simulation groups its questions in .sim-screen blocks. There the script shows one
+// screen at a time with no way back, as on the real test, and a question with three options
+// costs -0.33 when wrong.
 (function () {
   const article = document.querySelector('.article-body');
   const keyGrid = article && article.querySelector('.drill-keygrid');
@@ -45,6 +48,20 @@
     mailError: 'I risultati non sono partiti. Scrivimi a <a href="mailto:alex@intellixtutoring.com">alex@intellixtutoring.com</a> o <a href="https://wa.me/385953521299" target="_blank" rel="noopener noreferrer">su WhatsApp</a>.',
     mailSubject: 'Simulazione Bocconi: risultati',
     score: 'Punteggio',
+    full: {   // wording that changes on the full simulation
+      startTitle: 'Fai la simulazione completa',
+      startText: '50 domande in 75 minuti, tre per schermata. Come nella prova vera, dopo «Avanti» non puoi più tornare indietro. Tieni pronti una penna e due fogli bianchi, senza calcolatrice.',
+      byTopic: 'Per area',
+      cta: 'Vuoi un piano per le aree più deboli? Mandami il risultato e ne parliamo in una call gratuita di 20 minuti.',
+      waWeak: 'Aree più deboli: ',
+      waIntro: 'Ciao Alex, ho appena fatto la simulazione completa del test Bocconi sul tuo sito. Il mio punteggio:',
+      mailSubject: 'Simulazione Bocconi completa: risultati',
+    },
+    next: 'Avanti',
+    screen: 'Schermata',
+    quit: 'Termina e consegna ora',
+    points: ['punto', 'punti'],
+    slowest: (n, from, to, t) => 'La schermata su cui hai passato più tempo è la ' + n + ' (domande ' + from + '-' + to + '): ' + t + '.',
   } : {
     startTitle: 'Take the drill on this page',
     startText: 'A 75-minute timer, clickable answers and a score worked out the way Bocconi does it. Answers and solutions stay hidden until you submit.',
@@ -79,13 +96,34 @@
     mailError: 'Your results did not send. Email me at <a href="mailto:alex@intellixtutoring.com">alex@intellixtutoring.com</a> or <a href="https://wa.me/385953521299" target="_blank" rel="noopener noreferrer">message me on WhatsApp</a>.',
     mailSubject: 'Bocconi drill: results',
     score: 'Score',
+    full: {
+      startTitle: 'Take the full mock test',
+      startText: '50 questions in 75 minutes, three per screen. As on the real test, once you press “Next” you cannot go back. Have a pen and two blank sheets ready, and no calculator.',
+      byTopic: 'By area',
+      cta: 'Want a plan for your weakest areas? Send me your result and we can talk it through on a free 20-minute call.',
+      waWeak: 'Weakest areas: ',
+      startBtn: 'Start the mock test',
+      timeUp: 'Time is up: the mock test was submitted for you.',
+      waIntro: 'Hi Alex, I just took the full Bocconi mock test on your site. My score:',
+      mailSubject: 'Bocconi mock test: results',
+    },
+    next: 'Next',
+    screen: 'Screen',
+    quit: 'Finish and submit now',
+    points: ['point', 'points'],
+    slowest: (n, from, to, t) => 'You spent the most time on screen ' + n + ' (questions ' + from + '-' + to + '): ' + t + '.',
   };
 
   const MINUTES = 75;
-  const PENALTY = 0.2;
+  const penalty = (options) => options === 3 ? 0.33 : 0.2;
+  const screens = Array.from(article.querySelectorAll('.sim-screen'));
+  const paged = screens.length > 0;
+  if (paged) Object.assign(T, T.full);
+  const DIGITS = paged ? 2 : 1;
+  const round = (n) => Math.round(n * 10 ** DIGITS) / 10 ** DIGITS + 0;   // + 0 turns -0 into 0
   const STORE = 'drill:' + location.pathname;
   const INBOX = 'https://formspree.io/f/mredwgkk';   // same Formspree form as the contact page
-  const fmt = (n) => n.toLocaleString(it ? 'it-IT' : 'en-GB', { maximumFractionDigits: 1 });
+  const fmt = (n) => n.toLocaleString(it ? 'it-IT' : 'en-GB', { maximumFractionDigits: DIGITS });
   const clock = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   const glide = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   const el = (tag, cls, html) => {
@@ -108,7 +146,7 @@
     return {
       n: i + 1,
       li: li,
-      topic: heading && heading.tagName === 'H3' ? heading.textContent.trim() : '',
+      topic: li.dataset.area || (heading && heading.tagName === 'H3' ? heading.textContent.trim() : ''),
       opts: Array.from(li.querySelectorAll('.drill-opts li')).map((o) => ({
         el: o, letter: o.querySelector('.drill-let').textContent.trim(),
       })),
@@ -132,7 +170,9 @@
     node = next;
   }
 
-  let listHeading = questions[0].parentElement;
+  const firstBlock = paged ? screens[0].parentElement : questions[0].parentElement;
+  const lastBlock = paged ? firstBlock : questions[questions.length - 1].parentElement;
+  let listHeading = firstBlock;
   while (listHeading && listHeading.tagName !== 'H2') listHeading = listHeading.previousElementSibling;
   if (!listHeading) return;
   listHeading.classList.add('drill-anchor');   // clears the fixed header when scrolled to
@@ -140,10 +180,12 @@
   const start = el('div', 'drill-start',
     '<p class="drill-label">' + T.startTitle + '</p><p>' + T.startText + '</p>' +
     '<button type="button" class="btn btn-primary">' + T.startBtn + '</button>');
-  listHeading.before(start);
+  const slot = article.querySelector('.drill-slot');   // the page can ask for the start box higher up
+  if (slot) slot.append(start); else listHeading.before(start);
 
-  const endWrap = el('p', 'drill-end', '<button type="button" class="btn btn-primary">' + T.submit + '</button>');
-  questions[questions.length - 1].parentElement.after(endWrap);
+  const endWrap = el('p', 'drill-end', '<button type="button" class="btn btn-primary">' + T.submit + '</button>' +
+    (paged ? '<button type="button" class="sim-quit">' + T.quit + '</button>' : ''));
+  lastBlock.after(endWrap);
 
   const result = el('div', 'drill-result');
   result.tabIndex = -1;
@@ -151,14 +193,18 @@
 
   const bar = el('div', 'drill-bar',
     '<span><b class="drill-time"></b></span>' +
-    '<span>' + T.answered + ' <b class="drill-count">0</b>/' + items.length + '</span>' +
+    (paged ? '<span>' + T.screen + ' <b class="sim-now"></b>/' + screens.length + '</span>' : '') +
+    '<span class="drill-answered">' + T.answered + ' <b class="drill-count">0</b>/' + items.length + '</span>' +
     '<button type="button" class="btn btn-primary">' + T.submit + '</button>');
   document.body.append(bar);
   const timeEl = bar.querySelector('.drill-time');
   const countEl = bar.querySelector('.drill-count');
 
   // --- state ----------------------------------------------------------------
-  let state = { status: 'idle', answers: {}, end: 0, used: 0, timedOut: false };
+  // screen, shown and spent are used by the full simulation only: the open screen, when it
+  // opened, and the seconds spent on each one
+  const fresh = (status, end) => ({ status: status, answers: {}, end: end, used: 0, timedOut: false, screen: 0, shown: Date.now(), spent: [] });
+  let state = fresh('idle', 0);
   let tick = null;
   let summary = '';   // plain-text result, sent along if the visitor leaves an email
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* private mode */ } };
@@ -171,6 +217,14 @@
     article.classList.toggle('drill-live', running);
     article.classList.toggle('drill-done', done);
     document.body.classList.toggle('drill-running', running);
+    if (paged) {
+      document.body.classList.toggle('sim-running', running);
+      screens.forEach((s, i) => { s.hidden = running && i !== state.screen; });
+      const last = state.screen === screens.length - 1;
+      [endWrap, bar].forEach((box) => { box.querySelector('.btn').textContent = last ? T.submit : T.next; });
+      endWrap.querySelector('.sim-quit').hidden = last;
+      bar.querySelector('.sim-now').textContent = state.screen + 1;
+    }
     start.hidden = state.status !== 'idle';
     bar.hidden = endWrap.hidden = !running;
     barRoom();
@@ -219,11 +273,34 @@
   }
 
   function begin() {
-    state = { status: 'running', answers: {}, end: Date.now() + MINUTES * 60000, used: 0, timedOut: false };
+    state = fresh('running', Date.now() + MINUTES * 60000);
     save();
     run();
     track('drill_start');
-    listHeading.scrollIntoView({ behavior: glide, block: 'start' });
+    if (paged) openScreen(); else listHeading.scrollIntoView({ behavior: glide, block: 'start' });
+  }
+
+  // --- one screen at a time (full simulation) ---
+  function openScreen() {
+    window.scrollTo(0, 0);
+    screens[state.screen].focus({ preventScroll: true });
+  }
+
+  function clockScreen() {
+    state.spent[state.screen] = Math.round((Math.min(Date.now(), state.end) - state.shown) / 1000);
+  }
+
+  let pressed = 0;
+  function advance() {
+    if (state.screen === screens.length - 1) { submit(); return; }
+    if (Date.now() - pressed < 600) return;   // a double click must not skip a screen: there is no way back
+    pressed = Date.now();
+    clockScreen();
+    state.screen++;
+    state.shown = Date.now();
+    save();
+    render();
+    openScreen();
   }
 
   function pick(option) {
@@ -240,6 +317,7 @@
 
   function finish(timedOut, quiet) {
     clearInterval(tick);
+    if (paged) clockScreen();
     state.used = MINUTES * 60 - secondsLeft();
     state.status = 'done';
     state.timedOut = timedOut;
@@ -247,24 +325,27 @@
     const score = showResult();
     track('drill_complete', { score: score, timed_out: timedOut });
     if (!quiet) {
-      result.scrollIntoView({ behavior: glide, block: 'start' });
+      result.scrollIntoView({ behavior: paged ? 'auto' : glide, block: 'start' });
       result.focus({ preventScroll: true });
     }
   }
 
   function showResult() {
     render();
-    let correct = 0, wrong = 0;
+    let correct = 0, wrong = 0, lost = 0;
     const topics = [];
     const review = [];
     items.forEach((q) => {
       const given = state.answers[q.n];
       const ok = given === key[q.n];
+      const cost = !ok && given ? penalty(q.opts.length) : 0;
       if (ok) correct++; else if (given) wrong++;
+      lost += cost;
       if (!ok) review.push(q.n);
       let topic = topics.find((t) => t.name === q.topic);
-      if (!topic) topics.push(topic = { name: q.topic, right: 0, total: 0 });
+      if (!topic) topics.push(topic = { name: q.topic, right: 0, total: 0, points: 0 });
       topic.total++;
+      topic.points += ok ? 1 : -cost;
       if (ok) topic.right++;
       const link = ' <a href="#sol-' + q.n + '">' + T.seeSolution + '</a>';
       q.li.append(ok
@@ -272,9 +353,16 @@
         : el('p', 'drill-mark ' + (given ? 'no' : 'blank'), (given ? T.markNo : T.markBlank) + ' ' + key[q.n] + '.' + link));
     });
     const blank = items.length - correct - wrong;
-    const score = Math.round((correct - PENALTY * wrong) * 10) / 10;
+    const score = round(correct - lost);
     const stat = (n, words) => '<span><b>' + n + '</b> ' + words[n === 1 ? 0 : 1] + '</span>';
-    const band = bands && bands.children[score < 20 ? 0 : score <= 32 ? 1 : 2];
+    const tally = (t) => t.right + '/' + t.total + (paged ? ' · ' + fmt(round(t.points)) + ' ' + T.points[round(t.points) === 1 ? 0 : 1] : '');
+    // bands with their own limits (data-min), or the three of the maths drill
+    const limits = bands ? Array.from(bands.querySelectorAll('[data-min]')) : [];
+    const band = limits.length ? limits.filter((b) => score >= Number(b.dataset.min)).pop()
+      : bands && bands.children[score < 20 ? 0 : score <= 32 ? 1 : 2];
+    const slow = paged ? state.spent.indexOf(Math.max(...state.spent)) : -1;
+    const inSlow = slow < 0 ? [] : items.filter((q) => screens[slow].contains(q.li));
+    const slowLine = inSlow.length ? T.slowest(slow + 1, inSlow[0].n, inSlow[inSlow.length - 1].n, clock(state.spent[slow])) : '';
 
     // WhatsApp message with the score and the two weakest topics, so the first reply can be specific
     const weak = topics.filter((t) => t.right < t.total)
@@ -288,7 +376,7 @@
       T.score + ': ' + fmt(score) + ' ' + T.outOf + ' ' + items.length,
       correct + ' ' + T.correct[1] + ', ' + wrong + ' ' + T.wrong[1] + ', ' + blank + ' ' + T.blank[1],
       T.timeUsed + ': ' + clock(state.used) + (state.timedOut ? ' (' + T.timeUp + ')' : ''),
-      T.byTopic + ': ' + topics.map((t) => t.name + ' ' + t.right + '/' + t.total).join('; '),
+      T.byTopic + ': ' + topics.map((t) => t.name + ' ' + tally(t)).join('; '),
       T.review + ' ' + (review.join(', ') || '-'),
       location.href,
     ].join('\n');
@@ -301,8 +389,9 @@
       (band ? '<p class="drill-band">' + band.innerHTML + '</p>' : '') +
       '<p class="drill-label">' + T.byTopic + '</p>' +
       '<ul class="drill-topics">' + topics.map((t) =>
-        '<li><span>' + t.name + '</span><span>' + t.right + '/' + t.total + '</span>' +
+        '<li><span>' + t.name + '</span><span>' + tally(t) + '</span>' +
         '<span class="drill-meter"><i style="width:' + Math.round(100 * t.right / t.total) + '%"></i></span></li>').join('') + '</ul>' +
+      (slowLine ? '<p>' + slowLine + '</p>' : '') +
       (review.length ? '<p class="drill-review">' + T.review + ' ' +
         review.map((n) => '<a href="#sol-' + n + '">' + n + '</a>').join(' ') + '</p>' : '') +
       '<p>' + T.cta + '</p>' +
@@ -319,7 +408,7 @@
 
   function reset() {
     try { localStorage.removeItem(STORE); } catch (e) { /* private mode */ }
-    state = { status: 'idle', answers: {}, end: 0, used: 0, timedOut: false };
+    state = fresh('idle', 0);
     render();
     start.scrollIntoView({ behavior: glide, block: 'center' });
   }
@@ -355,8 +444,10 @@
 
   // --- events ---------------------------------------------------------------
   start.querySelector('button').addEventListener('click', begin);
-  bar.querySelector('button').addEventListener('click', submit);
-  endWrap.querySelector('button').addEventListener('click', submit);
+  const forward = paged ? advance : submit;
+  bar.querySelector('button').addEventListener('click', forward);
+  endWrap.querySelector('button').addEventListener('click', forward);
+  if (paged) endWrap.querySelector('.sim-quit').addEventListener('click', submit);
   result.addEventListener('click', (e) => { if (e.target.closest('.drill-retry')) reset(); });
   result.addEventListener('submit', (e) => { e.preventDefault(); mail(e.target); });
   article.addEventListener('click', (e) => {
