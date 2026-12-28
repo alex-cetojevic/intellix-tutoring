@@ -506,9 +506,9 @@ html.menu-open { overflow: hidden; }
 .faq { border-bottom: 1px solid var(--hair); }
 .faq-item { border-top: 1px solid var(--hair); }
 .faq-item > summary { list-style: none; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; cursor: pointer; font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.35; color: var(--ink); }
-.faq-item > summary::-webkit-details-marker, .ia-details > summary::-webkit-details-marker { display: none; }
-.faq-item > summary::after, .ia-details > summary::after { content: ""; flex: none; width: 18px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%237B2D33' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M2 9h14M9 2v14'/%3E%3C/svg%3E") center / contain no-repeat; }
-.faq-item[open] > summary::after, .ia-details[open] > summary::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%237B2D33' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M2 9h14'/%3E%3C/svg%3E"); }
+.faq-item > summary::-webkit-details-marker, .ia-details > summary::-webkit-details-marker, .bc-maths > summary::-webkit-details-marker { display: none; }
+.faq-item > summary::after, .ia-details > summary::after, .bc-maths > summary::after { content: ""; flex: none; width: 18px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%237B2D33' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M2 9h14M9 2v14'/%3E%3C/svg%3E") center / contain no-repeat; }
+.faq-item[open] > summary::after, .ia-details[open] > summary::after, .bc-maths[open] > summary::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%237B2D33' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M2 9h14'/%3E%3C/svg%3E"); }
 .faq-item > summary:hover { color: var(--accent-deep); }
 .faq-answer { padding: 0 48px 22px 0; font-size: 16.5px; line-height: 1.6; color: var(--ink-soft); }
 .faq-answer p + p { margin-top: 10px; }
@@ -825,7 +825,7 @@ body.drill-running .site-footer { padding-bottom: 104px; }
   .article-body .sim-areas :is(th, td):nth-child(n) { padding-left: 6px; padding-right: 8px; }
 }
 
-/* ── CALCULATORS ── one mark sheet for the IA and IB grade calculators: choices and
+/* ── CALCULATORS ── one mark sheet for the IA, IB grade and Bocconi calculators: choices and
    marks on paper, the result on an ink panel beside them. Each script only fills the text. */
 .ia-calc { margin: 32px 0 40px; background: var(--surface); border: 1px solid var(--border); border-top: var(--rule-double); }
 .calc-main { display: grid; grid-template-columns: minmax(0, 1fr) 256px; }
@@ -896,9 +896,9 @@ body.drill-running .site-footer { padding-bottom: 104px; }
 
 /* ── IA CHECKLIST ── prints alone on one page when the print button sets html.print-sheet. */
 .ia-details { margin: 0 0 28px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
-.ia-details summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; line-height: 1.4; color: var(--ink); cursor: pointer; }
+.ia-details summary, .bc-maths summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; line-height: 1.4; color: var(--ink); cursor: pointer; }
 .ia-details summary { min-height: 52px; padding: 12px 24px; }
-.ia-details summary:hover { color: var(--accent-deep); }
+.ia-details summary:hover, .bc-maths summary:hover { color: var(--accent-deep); }
 .ia-sheet { padding: 8px 24px 22px; }
 .article-body .ia-sheet p { margin: 0; }
 .article-body .ia-sheet .ia-sheet-title { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.25; color: var(--ink); }
@@ -962,6 +962,30 @@ body.drill-running .site-footer { padding-bottom: 104px; }
 @media (max-width: 760px) {
   .gc-bound { display: block; }
   .article-body .gc-exams ul { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ── BOCCONI SCORE CALCULATOR ── the 0 to 50 line with the minimum marked at 17, and two smaller entries. */
+.bc-line { margin: 22px 0 0; }
+.bc-line div { position: relative; height: 4px; background: var(--footer-divider); }
+.bc-line i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--cream); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.bc-line div::after { content: ""; position: absolute; left: 34%; top: -5px; width: 2px; height: 14px; background: var(--gold-band); }
+.bc-line p { position: relative; display: flex; justify-content: space-between; }
+.article-body .calc-out .bc-line p { margin-top: 9px; font-size: 13px; line-height: 1.2; }
+.bc-line b { position: absolute; left: 34%; transform: translateX(-50%); font-weight: 600; color: var(--cream); }
+.gc-field--line { display: grid; grid-template-columns: minmax(0, 1fr) 124px; gap: 4px 20px; align-items: center; margin-top: 22px; padding-top: 20px; border-top: var(--rule-hairline); }
+.gc-field--line label { margin: 0; align-self: end; }
+.gc-field--line .gc-entry { grid-column: 2; grid-row: 1 / span 2; }
+.article-body .gc-field--line p { align-self: start; margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.gc-field--line .gc-entry .input, .bc-maths .gc-entry .input { height: 56px; padding: 0 50px 0 14px; font-size: 26px; }
+.gc-field--line .gc-max, .bc-maths .gc-max { right: 14px; font-size: 16px; }
+.bc-maths { margin: 20px 0 0; border-top: var(--rule-hairline); }
+.bc-maths summary { padding: 16px 0 0; }
+.bc-maths .gc-marks { margin-top: 16px; align-items: end; }
+.article-body .bc-wrong-tip, .article-body .bc-blank-tip { margin: 0 0 12px; font-size: 16px; }
+.leaders small { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .gc-field--line { grid-template-columns: minmax(0, 1fr) 100px; gap: 4px 16px; }
 }
 
 /* ── SERVICES, ABOUT, AUTHOR PROFILE ── page-specific pieces

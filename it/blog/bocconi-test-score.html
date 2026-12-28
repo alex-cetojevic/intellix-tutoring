@@ -11,6 +11,7 @@ hreflang_it: 'https://intellixtutoring.com/it/blog/bocconi-test-score/'
 <html lang="it">
 <head>
 {% include head.html %}
+<script src="/bocconi-score.js?v={{ site.time | date: '%s' }}" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -20,9 +21,9 @@ hreflang_it: 'https://intellixtutoring.com/it/blog/bocconi-test-score/'
   "description": "Come si calcola il punteggio del test Bocconi, perché 17 è solo la soglia, quanto pesano test e voti (55% e 45%) e come alzare il punteggio.",
   "url": "https://intellixtutoring.com/it/blog/bocconi-test-score/",
   "datePublished": "2026-10-20T12:00:00+02:00",
-  "dateModified": "2026-12-04T12:00:00+01:00",
+  "dateModified": "2026-12-28T12:00:00+01:00",
   "inLanguage": "it",
-  "wordCount": 1467,
+  "wordCount": 1800,
   "author": {
     "@id": "https://intellixtutoring.com/#alex"
   },
@@ -255,7 +256,7 @@ hreflang_it: 'https://intellixtutoring.com/it/blog/bocconi-test-score/'
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/it/blog/">Blog</a></nav>
       <p class="eyebrow">Bocconi &middot; Ammissioni</p>
       <h1>Punteggio test Bocconi: quanto serve per entrare</h1>
-      <p class="byline">Scritto da <a href="/it/author/alex-cetojevic/">Alex Ćetojević</a>, Diploma IB 43/45 e laurea in Matematica &middot; Aggiornato il 4 dicembre 2026</p>
+      <p class="byline">Scritto da <a href="/it/author/alex-cetojevic/">Alex Ćetojević</a>, Diploma IB 43/45 e laurea in Matematica &middot; Aggiornato il 28 dicembre 2026</p>
       <p class="article-meta">20 ottobre 2026 &middot; 8 min di lettura</p>
     </div>
   </div>
@@ -270,7 +271,78 @@ hreflang_it: 'https://intellixtutoring.com/it/blog/bocconi-test-score/'
         <p>Il test Bocconi vale al massimo 50 punti: +1 per ogni risposta giusta, 0 per ogni risposta in bianco, &minus;0,2 per ogni risposta sbagliata. Con meno di 17 punti la tua domanda non viene nemmeno valutata. Sopra i 17, il test vale il 55% della graduatoria e la media scolastica del terzultimo e del penultimo anno il 45%. La Bocconi non pubblica un punteggio minimo per entrare né la media degli ammessi. Il test è la parte che puoi ancora alzare, perché quando fai domanda quei voti sono già scritti.</p>
       </div>
       <p class="dropcap">Due domande decidono le tue possibilità in Bocconi. Come diventano un punteggio le tue 50 risposte? E come trasforma la Bocconi quel punteggio, insieme ai tuoi voti di scuola, in un posto in graduatoria? Questa guida risponde a tutte e due con le regole ufficiali della Bocconi, e ti mostra quale parte puoi ancora cambiare.</p>
-      <p>Ti stai preparando? Prova la <a href="/it/blog/bocconi-maths-drill/">simulazione gratuita del test Bocconi</a>, 50 domande a tempo, oppure guarda come funziona la <a href="/it/preparazione-test-bocconi/">preparazione individuale al test Bocconi</a>.</p>
+      <p>Non hai ancora un punteggio? Fai la <a href="/it/blog/simulazione-test-bocconi/">simulazione completa del test</a>, gratuita e a tempo, poi <a href="#calculator">calcola il tuo punteggio</a> qui sotto. Per la sola matematica ci sono <a href="/it/blog/bocconi-maths-drill/">50 domande di esercitazione</a>. Oppure guarda come funziona la <a href="/it/preparazione-test-bocconi/">preparazione individuale al test Bocconi</a>.</p>
+      <h2 id="calculator">Calcola il tuo punteggio del test Bocconi</h2>
+      <p>Scrivi quante risposte giuste e quante sbagliate hai dato, in una simulazione o nel test vero. Il calcolatore toglie le penalità come fa la Bocconi. Ti dice anche quante risposte giuste in più ti servono per salire.</p>
+      <form class="ia-calc" id="bocconiCalc" data-t-empty="Scrivi quante giuste e quante sbagliate per vederlo." data-t-range="{name}: scrivi un numero intero da 0 a {max}." data-t-sum="Risposte giuste e sbagliate insieme non possono essere più di 50." data-t-three="Gli errori nelle domande con tre opzioni non possono essere più delle risposte sbagliate." data-t-maths-sum="La parte di matematica ha 24 domande: giuste e sbagliate insieme non possono essere più di 24." data-t-maths-fit="Questi numeri di matematica non tornano con le risposte giuste e sbagliate qui sopra." data-t-above="Sei {n} sopra il minimo di 17." data-t-at="Sei esattamente al minimo di 17." data-t-below="Sei {n} sotto il minimo di 17. Sotto questa soglia la Bocconi non considera la domanda." data-t-maths-yes="Matematica: {score} su 24. Per il corso in AI ne servono almeno 11, quindi ci sei." data-t-maths-no="Matematica: {score} su 24. Per il corso in AI ne servono almeno 11: te ne mancano {n}." data-t-have="ci sei già" data-t-more-one="1 risposta giusta in più" data-t-more="{n} risposte giuste in più" data-t-guess="Se avessi tirato a caso tutte quelle in bianco, avresti guadagnato in media {five} punti con cinque opzioni, o {four} con quattro." hidden>
+        <div class="calc-main">
+          <div>
+            <fieldset class="ia-crit">
+              <legend>Il tuo test</legend>
+              <div class="ia-level">
+                <label><input type="radio" name="bc-test" value="standard" data-three="9" data-maths="24" checked /><span>Test Bocconi</span></label>
+                <label><input type="radio" name="bc-test" value="law" data-three="18" data-maths="0" /><span>Test Law (giurisprudenza)</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="ia-crit">
+              <legend>Le tue risposte</legend>
+              <div class="gc-marks">
+                <div class="gc-field"><label for="bc-right">Risposte giuste</label><div class="gc-entry"><input class="input" type="number" inputmode="numeric" min="0" step="1" id="bc-right" autocomplete="off" /><span class="gc-max">/ 50</span></div></div>
+                <div class="gc-field"><label for="bc-wrong">Risposte sbagliate</label><div class="gc-entry"><input class="input" type="number" inputmode="numeric" min="0" step="1" id="bc-wrong" autocomplete="off" /><span class="gc-max">/ 50</span></div></div>
+              </div>
+              <div class="gc-field gc-field--line">
+                <label for="bc-three">Sbagliate di critical thinking con tre opzioni</label>
+                <p id="bc-three-note">Queste tolgono 0,33 invece di 0,2. Non sai quante sono? Lascia vuoto. Ognuna cambia il punteggio di appena 0,13.</p>
+                <div class="gc-entry"><input class="input" type="number" inputmode="numeric" min="0" step="1" id="bc-three" autocomplete="off" aria-describedby="bc-three-note" /><span class="gc-max">/ 9</span></div>
+              </div>
+              <details class="bc-maths">
+                <summary>Punti al corso in AI? Controlla la matematica</summary>
+                <div class="gc-marks">
+                  <div class="gc-field"><label for="bc-mright">Giuste in matematica</label><div class="gc-entry"><input class="input" type="number" inputmode="numeric" min="0" step="1" id="bc-mright" autocomplete="off" /><span class="gc-max">/ 24</span></div></div>
+                  <div class="gc-field"><label for="bc-mwrong">Sbagliate in matematica</label><div class="gc-entry"><input class="input" type="number" inputmode="numeric" min="0" step="1" id="bc-mwrong" autocomplete="off" /><span class="gc-max">/ 24</span></div></div>
+                </div>
+              </details>
+              <p class="gc-error" role="alert" hidden></p>
+            </fieldset>
+          </div>
+          <div class="calc-out">
+            <p class="calc-label">Il tuo punteggio</p>
+            <p class="calc-big bc-big" role="status">?</p>
+            <p>su 50</p>
+            <div class="bc-line" aria-hidden="true"><div><i></i></div><p><span>0</span><b>17</b><span>50</span></p></div>
+            <p class="calc-say bc-verdict"></p>
+            <p class="calc-say bc-maths-line" hidden></p>
+          </div>
+        </div>
+        <div class="calc-more" hidden>
+          <div class="calc-cols">
+            <div>
+              <p class="calc-h">Da dove vengono i punti</p>
+              <dl class="leaders">
+                <div data-part="right"><dt><span>Giuste: <span class="bc-n"></span></span></dt><dd></dd></div>
+                <div data-part="wrong"><dt><span>Sbagliate: <span class="bc-n"></span></span></dt><dd></dd></div>
+                <div data-part="three"><dt><span>Sbagliate, tre opzioni: <span class="bc-n"></span></span></dt><dd></dd></div>
+                <div data-part="blank"><dt><span>In bianco: <span class="bc-n"></span></span></dt><dd></dd></div>
+              </dl>
+            </div>
+            <div>
+              <p class="calc-h">Cosa ti serve per salire</p>
+              <dl class="leaders leaders--say">
+                <div><dt><span>17 <small>minimo</small></span></dt><dd data-target="17"></dd></div>
+                <div><dt><span>25</span></dt><dd data-target="25"></dd></div>
+                <div><dt><span>30</span></dt><dd data-target="30"></dd></div>
+                <div><dt><span>35</span></dt><dd data-target="35"></dd></div>
+                <div><dt><span>40</span></dt><dd data-target="40"></dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="ia-note">Il conto parte dalle risposte in bianco e poi passa a quelle sbagliate. Solo il 17 è una regola della Bocconi. Gli altri sono numeri tondi, utili come obiettivo.</p>
+          <p class="bc-wrong-tip">Ogni risposta sbagliata che diventa giusta vale 1,2 punti: il punto, più la penalità che recuperi.</p>
+          <p class="bc-blank-tip"></p>
+          <p class="ia-note">Questo è il punteggio del test, non la probabilità di entrare. In graduatoria contano anche i voti, e la Bocconi non pubblica una soglia di ammissione. Quello che scrivi non viene salvato né inviato.</p>
+          <p class="calc-actions"><a href="/it/blog/bocconi-maths-drill/" class="btn btn-primary">Allenati con 50 domande di matematica</a> <button type="reset" class="btn btn-secondary">Ricomincia</button></p>
+        </div>
+      </form>
       <h2>Come si calcola il punteggio</h2>
       <p>Il test ha 50 domande a risposta multipla in 75 minuti. Ogni domanda vale così:</p>
       <ul>
@@ -281,6 +353,7 @@ hreflang_it: 'https://intellixtutoring.com/it/blog/bocconi-test-score/'
       <p>Un esempio. Rispondi giusto a 30 domande, ne sbagli 10 e ne lasci 10 in bianco. Il punteggio è 30 &minus; 10 &times; 0,2 = <strong>28 su 50</strong>.</p>
       <p>Se 2 di quelle 10 sbagliate sono domande di critical thinking con tre opzioni, perdi un po’ di più: 30 &minus; 8 &times; 0,2 &minus; 2 &times; 0,33 = 27,74.</p>
       <p>Delle 50 domande, 24 sono di matematica, 11 di comprensione del testo, 9 di critical thinking e 6 di ragionamento numerico. Per il corso in Mathematical and Computing Sciences for Artificial Intelligence servono anche almeno 11 punti su 24 nella parte di matematica.</p>
+      <p>Il <strong>test Law</strong>, quello per giurisprudenza, si calcola allo stesso modo, ma le 50 domande sono diverse: 18 di logica e critical thinking, 11 di comprensione del testo, 10 di ragionamento verbale, 6 di ragionamento numerico e solo 5 di matematica. Vale solo per i corsi di area giuridica.</p>
       <h2>17 è la soglia, non l’obiettivo</h2>
       <p>Con un punteggio sotto 17, penalità incluse, la Bocconi non considera la tua domanda. Con 17 o più il risultato è valido e puoi usarlo per candidarti.</p>
       <p>Ma 17 non vuol dire essere ammessi. Vuol dire solo entrare in graduatoria. Da lì in poi conta quanto sei sopra il 17, insieme ai tuoi voti. Le regole del punteggio sono sulla <a href="https://www.unibocconi.it/it/entrare-bocconi/corsi-di-laurea-triennale-e-giurisprudenza/ammissione/test-online-bocconi" target="_blank" rel="noopener noreferrer">pagina della Bocconi sul test online</a>.</p>
