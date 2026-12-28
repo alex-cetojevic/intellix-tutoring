@@ -34,6 +34,7 @@
     markBlank: 'In bianco. Risposta giusta:',
     seeSolution: 'Vedi la soluzione',
     cta: 'Vuoi un piano per gli argomenti più deboli? Mandami il risultato e ne parliamo in una call gratuita di 20 minuti.',
+    whole: 'Pronto per la prova intera? Fai la <a href="/it/blog/simulazione-test-bocconi/">simulazione completa del test</a>, gratuita.',
     ctaBtn: 'Manda il risultato su WhatsApp',
     waIntro: 'Ciao Alex, ho appena fatto la simulazione Bocconi sul tuo sito. Il mio punteggio:',
     waWeak: 'Argomenti più deboli: ',
@@ -83,6 +84,7 @@
     markBlank: 'Blank. Right answer:',
     seeSolution: 'See the solution',
     cta: 'Want a plan for your weakest topics? Send me your result and we can talk it through on a free 20-minute call.',
+    whole: 'Ready for the whole test? Take the free <a href="/blog/bocconi-mock-test/">full Bocconi test simulation</a>.',
     ctaBtn: 'Send my result on WhatsApp',
     waIntro: 'Hi Alex, I just took the Bocconi drill on your site. My score:',
     waWeak: 'Weakest topics: ',
@@ -401,6 +403,7 @@
       (slowLine ? '<p>' + slowLine + '</p>' : '') +
       (review.length ? '<p class="drill-review">' + T.review + ' ' +
         review.map((n) => '<a href="#sol-' + n + '">' + n + '</a>').join(' ') + '</p>' : '') +
+      (paged ? '' : '<p>' + T.whole + '</p>') +
       '<p>' + T.cta + '</p>' +
       '<div class="drill-actions"><a href="' + waLink + '" class="btn btn-primary" target="_blank" rel="noopener noreferrer">' + T.ctaBtn + '</a>' +
       '<button type="button" class="btn btn-secondary drill-retry">' + T.retry + '</button></div>' +
